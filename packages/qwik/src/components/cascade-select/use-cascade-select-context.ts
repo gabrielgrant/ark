@@ -1,6 +1,6 @@
 import { createContext } from '../../utils/create-context.ts'
 import type { ApiStore } from '../../utils/use-api-store.ts'
-import type { TreeNode } from '../collection.ts'
+import type { TreeNode } from '../collection/index.ts'
 import type { UseCascadeSelectReturn } from './use-cascade-select.ts'
 
 export interface CascadeSelectApiStore extends ApiStore<UseCascadeSelectReturn<TreeNode>> {}

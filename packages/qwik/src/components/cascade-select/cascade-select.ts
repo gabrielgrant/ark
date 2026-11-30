@@ -5,7 +5,7 @@ export type {
   OpenChangeDetails,
   ValueChangeDetails,
 } from '@zag-js/cascade-select'
-export { createTreeCollection, type TreeCollection, type TreeNode } from '../collection.ts'
+export { createTreeCollection, type TreeCollection, type TreeNode } from '../collection/index.ts'
 export {
   CascadeSelectClearTrigger as ClearTrigger,
   type CascadeSelectClearTriggerBaseProps as ClearTriggerBaseProps,

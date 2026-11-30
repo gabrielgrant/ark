@@ -5,7 +5,7 @@ export type {
   SelectionMode as ListboxSelectionMode,
   ValueChangeDetails as ListboxValueChangeDetails,
 } from '@zag-js/listbox'
-export { createListCollection, type CollectionItem, type ListCollection } from '../collection.ts'
+export { createListCollection, type CollectionItem, type ListCollection } from '../collection/index.ts'
 export { ListboxContent, type ListboxContentBaseProps, type ListboxContentProps } from './listbox-content.tsx'
 export { ListboxEmpty, type ListboxEmptyBaseProps, type ListboxEmptyProps } from './listbox-empty.tsx'
 export { ListboxInput, type ListboxInputBaseProps, type ListboxInputProps } from './listbox-input.tsx'

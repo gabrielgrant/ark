@@ -1,6 +1,6 @@
 import { createContext } from '../../utils/create-context.ts'
 import type { ApiStore } from '../../utils/use-api-store.ts'
-import type { CollectionItem } from '../collection.ts'
+import type { CollectionItem } from '../collection/index.ts'
 import type { UseSelectReturn } from './use-select.ts'
 
 export interface SelectApiStore extends ApiStore<UseSelectReturn<CollectionItem>> {}

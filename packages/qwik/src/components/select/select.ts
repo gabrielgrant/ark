@@ -10,7 +10,7 @@ export type {
   SelectionDetails,
   ValueChangeDetails,
 } from '@zag-js/select'
-export type { CollectionItem, ListCollection } from '../collection.ts'
+export type { CollectionItem, ListCollection } from '../collection/index.ts'
 export {
   SelectClearTrigger as ClearTrigger,
   type SelectClearTriggerBaseProps as ClearTriggerBaseProps,

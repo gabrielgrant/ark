@@ -1,6 +1,6 @@
 import type { NodeProps } from '@zag-js/tree-view'
 import { type JSXOutput, Slot, component$ } from '@qwik.dev/core'
-import type { TreeNode } from '../collection.ts'
+import type { TreeNode } from '../collection/index.ts'
 import { useTreeViewContext } from './use-tree-view-context.ts'
 import { TreeViewNodeStateProvider, useTreeViewNodeStoreValue } from './use-tree-view-node-context.ts'
 import { TreeViewNodePropsProvider } from './use-tree-view-node-props-context.ts'

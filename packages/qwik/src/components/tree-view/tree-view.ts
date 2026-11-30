@@ -11,7 +11,7 @@ export type {
   RenameStartDetails,
   SelectionChangeDetails,
 } from '@zag-js/tree-view'
-export { createFileTreeCollection, createTreeCollection, type TreeCollection, type TreeNode } from '../collection.ts'
+export { createFileTreeCollection, createTreeCollection, type TreeCollection, type TreeNode } from '../collection/index.ts'
 export {
   TreeViewBranch as Branch,
   type TreeViewBranchBaseProps as BranchBaseProps,

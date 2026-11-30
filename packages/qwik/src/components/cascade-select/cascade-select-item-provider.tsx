@@ -1,6 +1,6 @@
 import type { ItemProps } from '@zag-js/cascade-select'
 import { type JSXOutput, Slot, component$ } from '@qwik.dev/core'
-import type { TreeNode } from '../collection.ts'
+import type { TreeNode } from '../collection/index.ts'
 import { useCascadeSelectContext } from './use-cascade-select-context.ts'
 import { CascadeSelectItemStateProvider, useCascadeSelectItemStoreValue } from './use-cascade-select-item-context.ts'
 import { CascadeSelectItemPropsProvider } from './use-cascade-select-item-props-context.ts'

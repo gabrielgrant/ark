@@ -4,7 +4,7 @@ import { useId } from '@qwik.dev/core'
 import { useEnvironmentContext } from '../../providers/environment/index.ts'
 import { useLocaleContext } from '../../providers/locale/index.ts'
 import type { Optional } from '../../types.ts'
-import type { CollectionItem, ListCollection } from '../collection.ts'
+import type { CollectionItem, ListCollection } from '../collection/index.ts'
 
 export interface UseListboxProps<T extends CollectionItem>
   extends Optional<Omit<listbox.Props<T>, 'dir' | 'getRootNode' | 'collection'>, 'id'> {

@@ -1,6 +1,6 @@
 import { createContext } from '../../utils/create-context.ts'
 import type { ApiStore } from '../../utils/use-api-store.ts'
-import type { TreeNode } from '../collection.ts'
+import type { TreeNode } from '../collection/index.ts'
 import type { UseTreeViewReturn } from './use-tree-view.ts'
 
 export interface TreeViewApiStore extends ApiStore<UseTreeViewReturn<TreeNode>> {}

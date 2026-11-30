@@ -3,7 +3,7 @@ import type { HighlightChangeDetails, SelectionDetails, ValueChangeDetails } fro
 import { type JSXOutput, type QRL, Slot, component$, noSerialize } from '@qwik.dev/core'
 import type { Assign } from '../../types.ts'
 import { useApiStore } from '../../utils/use-api-store.ts'
-import type { CollectionItem } from '../collection.ts'
+import type { CollectionItem } from '../collection/index.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { ListboxProvider } from './use-listbox-context.ts'
 import { type UseListboxProps, useListbox } from './use-listbox.ts'

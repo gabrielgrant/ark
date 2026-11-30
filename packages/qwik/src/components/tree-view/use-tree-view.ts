@@ -4,7 +4,7 @@ import { useId } from '@qwik.dev/core'
 import { useEnvironmentContext } from '../../providers/environment/index.ts'
 import { useLocaleContext } from '../../providers/locale/index.ts'
 import type { Optional } from '../../types.ts'
-import type { TreeCollection, TreeNode } from '../collection.ts'
+import type { TreeCollection, TreeNode } from '../collection/index.ts'
 
 export interface UseTreeViewProps<T extends TreeNode>
   extends Optional<Omit<treeView.Props<T>, 'dir' | 'getRootNode' | 'collection'>, 'id'> {

@@ -5,7 +5,7 @@ export type {
   SelectionMode,
   ValueChangeDetails,
 } from '@zag-js/listbox'
-export type { CollectionItem, ListCollection } from '../collection.ts'
+export type { CollectionItem, ListCollection } from '../collection/index.ts'
 export {
   ListboxContent as Content,
   type ListboxContentBaseProps as ContentBaseProps,
