@@ -1,4 +1,10 @@
-export type { ElementIds, ScrollToDetails, ScrollToEdgeDetails } from '@zag-js/scroll-area'
+export type {
+  ElementIds,
+  ScrollToEdge,
+  ScrollbarState,
+  ScrollToDetails,
+  ScrollToEdgeDetails,
+} from '@zag-js/scroll-area'
 export {
   ScrollAreaContent as Content,
   type ScrollAreaContentBaseProps as ContentBaseProps,

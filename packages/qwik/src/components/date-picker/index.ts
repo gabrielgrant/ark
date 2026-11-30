@@ -1,5 +1,9 @@
+export { parse as parseDate } from '@zag-js/date-picker'
 export type {
+  DateRangePreset as DatePickerDateRangePreset,
+  DateValue,
   DateValue as DatePickerDateValue,
+  DateView as DatePickerDateView,
   FocusChangeDetails as DatePickerFocusChangeDetails,
   OpenChangeDetails as DatePickerOpenChangeDetails,
   SelectionMode as DatePickerSelectionMode,
@@ -83,6 +87,7 @@ export {
   DatePickerValueText,
   type DatePickerValueTextBaseProps,
   type DatePickerValueTextProps,
+  type DatePickerValueTextRenderProps,
 } from './date-picker-value-text.tsx'
 export { DatePickerView, type DatePickerViewBaseProps, type DatePickerViewProps } from './date-picker-view.tsx'
 export {

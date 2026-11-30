@@ -1,5 +1,7 @@
 export type {
   ElementIds as ScrollAreaElementIds,
+  ScrollToEdge as ScrollAreaScrollToEdge,
+  ScrollbarState as ScrollAreaScrollbarState,
   ScrollToDetails as ScrollAreaScrollToDetails,
   ScrollToEdgeDetails as ScrollAreaScrollToEdgeDetails,
 } from '@zag-js/scroll-area'

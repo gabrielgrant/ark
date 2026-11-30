@@ -1,3 +1,14 @@
+export type {
+  DateRangePreset,
+  DateValue,
+  DateView,
+  FocusChangeDetails,
+  OpenChangeDetails,
+  SelectionMode,
+  ValueChangeDetails,
+  ViewChangeDetails,
+  VisibleRangeChangeDetails,
+} from '@zag-js/date-picker'
 export {
   DatePickerClearTrigger as ClearTrigger,
   type DatePickerClearTriggerBaseProps as ClearTriggerBaseProps,
@@ -102,6 +113,7 @@ export {
   DatePickerValueText as ValueText,
   type DatePickerValueTextBaseProps as ValueTextBaseProps,
   type DatePickerValueTextProps as ValueTextProps,
+  type DatePickerValueTextRenderProps as ValueTextRenderProps,
 } from './date-picker-value-text.tsx'
 export {
   DatePickerView as View,

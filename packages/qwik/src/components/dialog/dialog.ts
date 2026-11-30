@@ -1,4 +1,10 @@
-export type { OpenChangeDetails, TriggerValueChangeDetails } from '@zag-js/dialog'
+export type {
+  FocusOutsideEvent,
+  InteractOutsideEvent,
+  OpenChangeDetails,
+  PointerDownOutsideEvent,
+  TriggerValueChangeDetails,
+} from '@zag-js/dialog'
 export {
   DialogBackdrop as Backdrop,
   type DialogBackdropBaseProps as BackdropBaseProps,

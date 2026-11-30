@@ -1,4 +1,12 @@
-export type { FileAcceptDetails, FileChangeDetails, FileRejectDetails, FileRejection } from '@zag-js/file-upload'
+export type {
+  FileAcceptDetails,
+  FileChangeDetails,
+  FileRejectDetails,
+  FileValidateDetails,
+  FileError,
+  FileMimeType,
+  FileRejection,
+} from '@zag-js/file-upload'
 export {
   FileUploadClearTrigger as ClearTrigger,
   type FileUploadClearTriggerBaseProps as ClearTriggerBaseProps,
