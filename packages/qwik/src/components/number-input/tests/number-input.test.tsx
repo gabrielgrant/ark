@@ -47,4 +47,20 @@ describe('NumberInput', () => {
     })
     expect(document.querySelector('[data-part="root"]')).toBeTruthy()
   })
+
+  it('renders the current value as the default ValueText content', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest value="42" />, { qwikLoader: true })
+
+    expect(document.querySelector('[data-testid="value-text"]')?.textContent).toBe('42')
+  })
+
+  it('does not leak largeStep/smallStep onto the DOM', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest largeStep={20} smallStep={0.1} />, {
+      qwikLoader: true,
+    })
+
+    const root = document.querySelector('[data-part="root"]')
+    expect(root?.hasAttribute('largestep')).toBe(false)
+    expect(root?.hasAttribute('smallstep')).toBe(false)
+  })
 })
