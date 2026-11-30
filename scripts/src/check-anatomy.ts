@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join, basename, dirname } from 'node:path'
 import { glob } from 'glob'
 
-const packages = ['react', 'solid', 'svelte', 'vue']
+const packages = ['react', 'solid', 'svelte', 'vue', 'qwik']
 
 interface AnatomyCheck {
   package: string
