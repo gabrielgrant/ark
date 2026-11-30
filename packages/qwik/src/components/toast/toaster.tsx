@@ -10,7 +10,6 @@ import { useToastGroup } from './use-toast-group.ts'
 export type ToastOptions = toast.Options<JSXOutput>
 
 export interface ToasterBaseProps extends PolymorphicProps<'div'>, Omit<toast.GroupProps, 'id' | 'store'> {
-  // biome-ignore lint/suspicious/noExplicitAny: the store's toast content type is the caller's choice
   toaster: CreateToasterReturn<any>
   /**
    * The human-readable label for the toast region.
