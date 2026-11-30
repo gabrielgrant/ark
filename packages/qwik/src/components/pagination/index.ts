@@ -9,7 +9,17 @@ export {
   type PaginationEllipsisBaseProps,
   type PaginationEllipsisProps,
 } from './pagination-ellipsis.tsx'
+export {
+  PaginationFirstTrigger,
+  type PaginationFirstTriggerBaseProps,
+  type PaginationFirstTriggerProps,
+} from './pagination-first-trigger.tsx'
 export { PaginationItem, type PaginationItemBaseProps, type PaginationItemProps } from './pagination-item.tsx'
+export {
+  PaginationLastTrigger,
+  type PaginationLastTriggerBaseProps,
+  type PaginationLastTriggerProps,
+} from './pagination-last-trigger.tsx'
 export {
   PaginationNextTrigger,
   type PaginationNextTriggerBaseProps,
@@ -22,7 +32,12 @@ export {
 } from './pagination-prev-trigger.tsx'
 export { PaginationRoot, type PaginationRootBaseProps, type PaginationRootProps } from './pagination-root.tsx'
 export { paginationAnatomy } from './pagination.anatomy.ts'
-export { usePagination, type UsePaginationProps, type UsePaginationReturn } from './use-pagination.ts'
+export {
+  usePagination,
+  type PaginationAnchorProps,
+  type UsePaginationProps,
+  type UsePaginationReturn,
+} from './use-pagination.ts'
 export { usePaginationContext, type UsePaginationContext } from './use-pagination-context.ts'
 
 export * as Pagination from './pagination.ts'

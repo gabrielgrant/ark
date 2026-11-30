@@ -4,6 +4,12 @@ import { useId } from '@qwik.dev/core'
 import { useEnvironmentContext } from '../../providers/environment/index.ts'
 import { useLocaleContext } from '../../providers/locale/index.ts'
 import type { Optional } from '../../types.ts'
+import type { HTMLProps } from '../factory.tsx'
+
+/**
+ * The anchor attributes the items and triggers accept, since they render as links under `type="link"`.
+ */
+export type PaginationAnchorProps = Omit<HTMLProps<'a'>, keyof HTMLProps<'button'>>
 
 export interface UsePaginationProps extends Optional<Omit<pagination.Props, 'dir' | 'getRootNode'>, 'id'> {}
 

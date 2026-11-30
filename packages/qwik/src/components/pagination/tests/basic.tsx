@@ -31,8 +31,10 @@ const PaginationItems = component$(() => {
 
 export const ComponentUnderTest = (props: Pagination.RootProps) => (
   <Pagination.Root {...props}>
+    <Pagination.FirstTrigger data-testid="first-trigger">First</Pagination.FirstTrigger>
     <Pagination.PrevTrigger data-testid="prev-trigger">Previous</Pagination.PrevTrigger>
     <PaginationItems />
     <Pagination.NextTrigger data-testid="next-trigger">Next</Pagination.NextTrigger>
+    <Pagination.LastTrigger data-testid="last-trigger">Last</Pagination.LastTrigger>
   </Pagination.Root>
 )

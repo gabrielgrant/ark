@@ -5,10 +5,20 @@ export {
   type PaginationEllipsisProps as EllipsisProps,
 } from './pagination-ellipsis.tsx'
 export {
+  PaginationFirstTrigger as FirstTrigger,
+  type PaginationFirstTriggerBaseProps as FirstTriggerBaseProps,
+  type PaginationFirstTriggerProps as FirstTriggerProps,
+} from './pagination-first-trigger.tsx'
+export {
   PaginationItem as Item,
   type PaginationItemBaseProps as ItemBaseProps,
   type PaginationItemProps as ItemProps,
 } from './pagination-item.tsx'
+export {
+  PaginationLastTrigger as LastTrigger,
+  type PaginationLastTriggerBaseProps as LastTriggerBaseProps,
+  type PaginationLastTriggerProps as LastTriggerProps,
+} from './pagination-last-trigger.tsx'
 export {
   PaginationNextTrigger as NextTrigger,
   type PaginationNextTriggerBaseProps as NextTriggerBaseProps,

@@ -1,4 +1,4 @@
-import { $ } from '@qwik.dev/core'
+import { $, noSerialize } from '@qwik.dev/core'
 import { ssrRenderToDom } from '@qwik.dev/core/testing'
 import { describe, expect, it } from 'vitest'
 import { ComponentUnderTest } from './basic.tsx'
@@ -47,5 +47,46 @@ describe('Pagination', () => {
       { qwikLoader: true },
     )
     expect(document.querySelector('[data-testid="next-trigger"]')).toBeTruthy()
+  })
+
+  it('renders buttons for the items and triggers by default', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest count={100} pageSize={10} page={2} />, {
+      qwikLoader: true,
+    })
+
+    for (const id of ['item-1', 'first-trigger', 'prev-trigger', 'next-trigger', 'last-trigger']) {
+      const el = document.querySelector(`[data-testid="${id}"]`)
+      expect(el?.tagName.toLowerCase(), id).toBe('button')
+      expect(el?.getAttribute('type'), id).toBe('button')
+    }
+  })
+
+  it('renders anchors for the items and triggers when type is link', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest type="link" count={100} pageSize={10} page={2} />, {
+      qwikLoader: true,
+    })
+
+    for (const id of ['item-1', 'item-2', 'first-trigger', 'prev-trigger', 'next-trigger', 'last-trigger']) {
+      const el = document.querySelector(`[data-testid="${id}"]`)
+      expect(el?.tagName.toLowerCase(), id).toBe('a')
+      expect(el?.hasAttribute('type'), id).toBe(false)
+    }
+    expect(document.querySelector('[data-testid="item-2"]')?.getAttribute('aria-current')).toBe('page')
+  })
+
+  it('uses getPageUrl for the href of link items', async () => {
+    const { document } = await ssrRenderToDom(
+      <ComponentUnderTest
+        type="link"
+        count={100}
+        pageSize={10}
+        page={2}
+        getPageUrl={noSerialize(({ page }: { page: number }) => `/items?page=${page}`)}
+      />,
+      { qwikLoader: true },
+    )
+
+    expect(document.querySelector('[data-testid="item-3"]')?.getAttribute('href')).toBe('/items?page=3')
+    expect(document.querySelector('[data-testid="next-trigger"]')?.getAttribute('href')).toBe('/items?page=3')
   })
 })
