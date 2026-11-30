@@ -1,3 +1,5 @@
+export { waitForElement, waitForElementValue, waitForPromise, type WaitOptions } from '@zag-js/tour'
+export { waitForEvent, type WaitForEventOptions } from './wait-for-event.ts'
 export type {
   ElementIds as TourElementIds,
   FocusOutsideEvent as TourFocusOutsideEvent,
@@ -23,6 +25,7 @@ export type {
   StepType as TourStepType,
   StepsChangeDetails as TourStepsChangeDetails,
 } from '@zag-js/tour'
+export { TourActions, type TourActionsProps } from './tour-actions.tsx'
 export {
   TourActionTrigger,
   type TourActionTriggerBaseProps,
@@ -41,6 +44,7 @@ export { TourRoot, type TourRootBaseProps, type TourRootProps } from './tour-roo
 export { TourSpotlight, type TourSpotlightBaseProps, type TourSpotlightProps } from './tour-spotlight.tsx'
 export { TourTitle, type TourTitleBaseProps, type TourTitleProps } from './tour-title.tsx'
 export { tourAnatomy } from './tour.anatomy.ts'
+export { useTour, type UseTourProps, type UseTourReturn } from './use-tour.ts'
 export { useTourContext, type UseTourContext } from './use-tour-context.ts'
 
 export * as Tour from './tour.ts'

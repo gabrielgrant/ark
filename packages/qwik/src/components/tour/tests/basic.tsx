@@ -87,3 +87,38 @@ export const BackdropFixture = () => (
     </Tour.Positioner>
   </Tour.Root>
 )
+
+const actionSteps: Tour.StepDetails[] = [
+  {
+    id: 'step-1',
+    type: 'dialog',
+    title: 'Welcome',
+    description: 'Step one.',
+    actions: [
+      { label: 'Skip', action: 'dismiss' },
+      { label: 'Go next', action: 'next' },
+    ],
+  },
+  { id: 'step-2', type: 'dialog', title: 'Done', description: 'Step two.', actions: [{ label: 'Finish', action: 'dismiss' }] },
+]
+
+export const ActionsFixture = () => (
+  <Tour.Root steps={actionSteps}>
+    <TourStarter />
+    <Tour.Positioner>
+      <Tour.Content
+        data-testid="content"
+        style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: '102' }}
+      >
+        <Tour.Title data-testid="title" />
+        <div data-testid="actions">
+          <Tour.Actions
+            renderActions={(actions) =>
+              actions.map((action) => <Tour.ActionTrigger key={action.label} action={action} />)
+            }
+          />
+        </div>
+      </Tour.Content>
+    </Tour.Positioner>
+  </Tour.Root>
+)

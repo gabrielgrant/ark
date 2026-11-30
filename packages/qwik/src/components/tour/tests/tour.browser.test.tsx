@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { render } from 'vitest-browser-qwik'
-import { BackdropFixture, ComponentUnderTest } from './basic.tsx'
+import { waitForEvent } from '../index.ts'
+import { ActionsFixture, BackdropFixture, ComponentUnderTest } from './basic.tsx'
 
 /**
  * RE-ENABLED on the rebased adapter branch (@zag-js/qwik 1.42.0 / Qwik
@@ -48,4 +49,37 @@ it('shows the backdrop while a step wants it and hides it again once the tour cl
   await screen.getByTestId('close').click()
   await expect.poll(() => backdrop(screen)?.getAttribute('data-state')).toBe('closed')
   await expect.poll(() => backdrop(screen)?.hasAttribute('hidden')).toBe(true)
+})
+
+it('renders the current step actions through Tour.Actions', async () => {
+  const labels = (screen: { container: Element }) =>
+    Array.from((screen.container as HTMLElement).querySelectorAll('[data-testid="actions"] button')).map(
+      (el) => el.textContent,
+    )
+
+  const screen = await render(<ActionsFixture />)
+  await screen.getByTestId('start-tour').click()
+  await expect.poll(() => labels(screen)).toEqual(['Skip', 'Go next'])
+
+  await screen.getByRole('button', { name: 'Go next' }).click()
+  await expect.poll(() => labels(screen)).toEqual(['Finish'])
+})
+
+it('waitForEvent resolves on the event and cleans up its listener', async () => {
+  const button = document.createElement('button')
+  document.body.append(button)
+  try {
+    const [promise, cleanup] = waitForEvent(() => button, 'click')
+    button.click()
+    await expect(promise).resolves.toBeInstanceOf(Event)
+    cleanup()
+
+    const [pending, cancel] = waitForEvent(() => button, 'click')
+    cancel()
+    button.click()
+    const outcome = await Promise.race([pending.then(() => 'resolved'), new Promise((r) => setTimeout(() => r('timeout'), 50))])
+    expect(outcome).toBe('timeout')
+  } finally {
+    button.remove()
+  }
 })

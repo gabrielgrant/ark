@@ -1,5 +1,6 @@
 import { ssrRenderToDom } from '@qwik.dev/core/testing'
 import { describe, expect, it } from 'vitest'
+import { useTour, waitForElement, waitForElementValue, waitForEvent, waitForPromise } from '../index.ts'
 import { ComponentUnderTest } from './basic.tsx'
 
 /**
@@ -25,5 +26,11 @@ describe('Tour', () => {
     const { document } = await ssrRenderToDom(<ComponentUnderTest />, { qwikLoader: true })
 
     expect(document.querySelector('[data-testid="backdrop"]')?.hasAttribute('hidden')).toBe(true)
+  })
+
+  it('exports the hook and wait helpers', () => {
+    for (const fn of [useTour, waitForElement, waitForElementValue, waitForEvent, waitForPromise]) {
+      expect(typeof fn).toBe('function')
+    }
   })
 })

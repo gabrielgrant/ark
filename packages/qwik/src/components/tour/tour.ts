@@ -1,3 +1,4 @@
+export type { WaitForOptions as WaitOptions } from '@zag-js/dom-query'
 export type {
   ElementIds,
   FocusOutsideEvent,
@@ -23,6 +24,7 @@ export type {
   StepType,
   StepsChangeDetails,
 } from '@zag-js/tour'
+export { TourActions as Actions, type TourActionsProps as ActionsProps } from './tour-actions.tsx'
 export {
   TourActionTrigger as ActionTrigger,
   type TourActionTriggerBaseProps as ActionTriggerBaseProps,
