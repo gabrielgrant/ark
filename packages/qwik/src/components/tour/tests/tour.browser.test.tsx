@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { render } from 'vitest-browser-qwik'
-import { ComponentUnderTest } from './basic.tsx'
+import { BackdropFixture, ComponentUnderTest } from './basic.tsx'
 
 /**
  * RE-ENABLED on the rebased adapter branch (@zag-js/qwik 1.42.0 / Qwik
@@ -32,4 +32,20 @@ import { ComponentUnderTest } from './basic.tsx'
 
   await screen.getByTestId('close').click()
   await expect.poll(() => contentState(screen)).toBe('closed')
+})
+
+it('shows the backdrop while a step wants it and hides it again once the tour closes', async () => {
+  const backdrop = (screen: { container: Element }) =>
+    (screen.container as HTMLElement).querySelector('[data-testid="backdrop"]') as HTMLElement | null
+
+  const screen = await render(<BackdropFixture />)
+  expect(backdrop(screen)?.hasAttribute('hidden')).toBe(true)
+
+  await screen.getByTestId('start-tour').click()
+  await expect.poll(() => backdrop(screen)?.hasAttribute('hidden')).toBe(false)
+  expect(backdrop(screen)?.getAttribute('data-state')).toBe('open')
+
+  await screen.getByTestId('close').click()
+  await expect.poll(() => backdrop(screen)?.getAttribute('data-state')).toBe('closed')
+  await expect.poll(() => backdrop(screen)?.hasAttribute('hidden')).toBe(true)
 })

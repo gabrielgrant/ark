@@ -61,3 +61,29 @@ export const ComponentUnderTest = () => (
     </Tour.Positioner>
   </Tour.Root>
 )
+
+const backdropSteps: Tour.StepDetails[] = [
+  {
+    id: 'step-1',
+    type: 'dialog',
+    title: 'Welcome',
+    description: 'A step that shows the backdrop.',
+    backdrop: true,
+  },
+]
+
+export const BackdropFixture = () => (
+  <Tour.Root steps={backdropSteps}>
+    <TourStarter />
+    <Tour.Backdrop data-testid="backdrop" />
+    <Tour.Positioner>
+      <Tour.Content
+        data-testid="content"
+        style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: '102' }}
+      >
+        <Tour.Title />
+        <Tour.CloseTrigger data-testid="close">Close</Tour.CloseTrigger>
+      </Tour.Content>
+    </Tour.Positioner>
+  </Tour.Root>
+)

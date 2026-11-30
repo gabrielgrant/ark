@@ -16,11 +16,12 @@ export const TourSpotlight = component$<TourSpotlightProps>((props) => {
   if (presence.unmounted) return null
 
   const rest = props as Record<string, unknown>
-  // rule R17: deliver the per-step override through the mergeProps spread.
-  const override = { hidden: !api?.open || !api?.step?.target?.() }
-  const spotlightProps = api
-    ? mergeProps(api.getSpotlightProps(), presence.presenceProps, override, rest)
-    : mergeProps(presence.presenceProps, override, rest)
+  // rule R17: deliver the per-step override through the mergeProps spread,
+  // folding in the merged `hidden` so it is never un-hidden.
+  const merged = api
+    ? mergeProps(api.getSpotlightProps(), presence.presenceProps, rest)
+    : mergeProps(presence.presenceProps, rest)
+  const spotlightProps = mergeProps(merged, { hidden: merged.hidden || !api?.step?.target?.() })
   const spotlightRef = presence.ref
 
   return <ark.div {...spotlightProps} ref={spotlightRef} />

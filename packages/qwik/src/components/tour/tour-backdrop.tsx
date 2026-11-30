@@ -19,11 +19,13 @@ export const TourBackdrop = component$<TourBackdropProps>((props) => {
   // rule R17: a per-step `hidden` override must be delivered through the
   // mergeProps spread (a plain object merged in), never as a standalone JSX
   // attribute expression — the latter compiles to an optimizer
-  // attribute-signal that freezes on the stale noSerialize api.
-  const override = { hidden: !api?.step?.backdrop }
-  const backdropProps = api
-    ? mergeProps(api.getBackdropProps(), presence.presenceProps, override, rest)
-    : mergeProps(presence.presenceProps, override, rest)
+  // attribute-signal that freezes on the stale noSerialize api. The merged
+  // `hidden` (exit animation / consumer) is folded in so a step without a
+  // backdrop hides it, but a hidden backdrop is never un-hidden.
+  const merged = api
+    ? mergeProps(api.getBackdropProps(), presence.presenceProps, rest)
+    : mergeProps(presence.presenceProps, rest)
+  const backdropProps = mergeProps(merged, { hidden: merged.hidden || !api?.step?.backdrop })
   const backdropRef = presence.ref
 
   return <ark.div {...backdropProps} ref={backdropRef} />
