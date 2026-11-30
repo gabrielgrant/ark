@@ -2,6 +2,7 @@ import type { ChannelInputProps } from '@zag-js/color-picker'
 import { mergeProps } from '@zag-js/qwik'
 import { component$ } from '@qwik.dev/core'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
+import { useFieldContext } from '../field/use-field-context.ts'
 import { useColorPickerContext } from './use-color-picker-context.ts'
 
 const itemPropKeys = ['channel', 'orientation'] as const
@@ -20,13 +21,14 @@ export const ColorPickerChannelInput = component$<ColorPickerChannelInputProps>(
   }
 
   const api = useColorPickerContext()
+  const field = useFieldContext()
 
   const rest: Record<string, unknown> = {}
   for (const key in record) {
     if (!ownKeySet.has(key)) rest[key] = record[key]
   }
 
-  const inputProps = api ? mergeProps(api.getChannelInputProps(channelProps), rest) : rest
+  const inputProps = api ? mergeProps({ 'aria-describedby': field?.ariaDescribedby }, api.getChannelInputProps(channelProps), rest) : rest
 
   return <ark.input {...inputProps} />
 })
