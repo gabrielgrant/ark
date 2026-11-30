@@ -1,4 +1,5 @@
-import { Steps } from '../index.ts'
+import { component$ } from '@qwik.dev/core'
+import { Steps, useStepsItemContext } from '../index.ts'
 
 const items = [
   { title: 'First', description: 'Contact Info' },
@@ -36,5 +37,27 @@ export const ComponentUnderTest = (props: Steps.RootProps) => (
     </div>
 
     <Steps.Progress data-testid="progress" />
+  </Steps.Root>
+)
+
+const ItemStateLabel = component$(() => {
+  const state = useStepsItemContext()
+  return (
+    <span data-testid="item-state">
+      {state?.current ? 'current' : state?.completed ? 'completed' : 'incomplete'}:{state?.index}
+    </span>
+  )
+})
+
+export const ItemContextFixture = (props: Steps.RootProps) => (
+  <Steps.Root count={2} {...props}>
+    <Steps.List>
+      {[0, 1].map((index) => (
+        <Steps.Item key={index} index={index} data-testid={`item-${index}`}>
+          <ItemStateLabel />
+        </Steps.Item>
+      ))}
+    </Steps.List>
+    <Steps.NextTrigger data-testid="next-trigger">Next</Steps.NextTrigger>
   </Steps.Root>
 )

@@ -1,7 +1,4 @@
-export type {
-  StepChangeDetails as StepsChangeDetails,
-  StepInvalidDetails as StepsInvalidDetails,
-} from '@zag-js/steps'
+export type { StepChangeDetails, StepInvalidDetails } from '@zag-js/steps'
 export {
   StepsCompletedContent,
   type StepsCompletedContentBaseProps,
@@ -19,6 +16,7 @@ export { StepsSeparator, type StepsSeparatorBaseProps, type StepsSeparatorProps 
 export { StepsTrigger, type StepsTriggerBaseProps, type StepsTriggerProps } from './steps-trigger.tsx'
 export { stepsAnatomy } from './steps.anatomy.ts'
 export { useSteps, type UseStepsProps, type UseStepsReturn } from './use-steps.ts'
+export { useStepsItemContext, type UseStepsItemContext } from './use-steps-item-context.ts'
 export { useStepsContext, type UseStepsContext } from './use-steps-context.ts'
 
 export * as Steps from './steps.ts'

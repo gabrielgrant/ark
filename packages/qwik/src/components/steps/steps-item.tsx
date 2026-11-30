@@ -4,6 +4,7 @@ import { Slot, component$ } from '@qwik.dev/core'
 import type { Assign } from '../../types.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useStepsContext } from './use-steps-context.ts'
+import { StepsItemProvider, useStepsItemStoreValue } from './use-steps-item-context.ts'
 import { StepsItemPropsProvider } from './use-steps-item-props-context.ts'
 
 const itemPropKeys = ['index'] as const
@@ -23,6 +24,7 @@ export const StepsItem = component$<StepsItemProps>((props) => {
 
   const api = useStepsContext()
   StepsItemPropsProvider(itemProps)
+  StepsItemProvider(useStepsItemStoreValue(api?.getItemState(itemProps)))
 
   const rest: Record<string, unknown> = {}
   for (const key in record) {

@@ -1,7 +1,7 @@
 import { $ } from '@qwik.dev/core'
 import { ssrRenderToDom } from '@qwik.dev/core/testing'
 import { describe, expect, it } from 'vitest'
-import { ComponentUnderTest } from './basic.tsx'
+import { ComponentUnderTest, ItemContextFixture } from './basic.tsx'
 
 /**
  * These tests exercise the SSR render + cross-part context wiring of the Qwik
@@ -63,5 +63,12 @@ describe('Steps', () => {
       { qwikLoader: true },
     )
     expect(document.querySelector('[data-testid="root"]')).toBeTruthy()
+  })
+
+  it('exposes the item state through useStepsItemContext', async () => {
+    const { document } = await ssrRenderToDom(<ItemContextFixture step={1} />, { qwikLoader: true })
+
+    const labels = Array.from(document.querySelectorAll('[data-testid="item-state"]')).map((el) => el.textContent)
+    expect(labels).toEqual(['completed:0', 'current:1'])
   })
 })
