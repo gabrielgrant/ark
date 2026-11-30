@@ -1,3 +1,4 @@
+export type { PlaceholderChangeDetails } from '@zag-js/date-input'
 export {
   DateInputControl as Control,
   type DateInputControlBaseProps as ControlBaseProps,

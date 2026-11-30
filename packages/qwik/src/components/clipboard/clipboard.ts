@@ -1,4 +1,4 @@
-export type { CopyStatusDetails } from '@zag-js/clipboard'
+export type { CopyStatusDetails, ValueChangeDetails } from '@zag-js/clipboard'
 export {
   ClipboardControl as Control,
   type ClipboardControlBaseProps as ControlBaseProps,
