@@ -94,4 +94,47 @@ describe('Field', () => {
 
     expect(document.querySelector('[data-testid="input"]')?.hasAttribute('aria-describedby')).toBe(false)
   })
+
+  it('scopes ids per Field.Item so each label points at its own control', async () => {
+    const { document } = await ssrRenderToDom(
+      <Field.Root>
+        <Field.Item value="a">
+          <Field.Label data-testid="label-a">A</Field.Label>
+          <Field.Input data-testid="input-a" />
+        </Field.Item>
+        <Field.Item value="b">
+          <Field.Label data-testid="label-b">B</Field.Label>
+          <Field.Input data-testid="input-b" />
+        </Field.Item>
+      </Field.Root>,
+      { qwikLoader: true },
+    )
+
+    const inputA = document.querySelector('[data-testid="input-a"]') as HTMLInputElement
+    const inputB = document.querySelector('[data-testid="input-b"]') as HTMLInputElement
+    const labelA = document.querySelector('[data-testid="label-a"]')
+    const labelB = document.querySelector('[data-testid="label-b"]')
+
+    expect(inputA.id).toMatch(/^field::.+::item::a$/)
+    expect(inputB.id).toMatch(/^field::.+::item::b$/)
+    expect(labelA?.getAttribute('for')).toBe(inputA.id)
+    expect(labelB?.getAttribute('for')).toBe(inputB.id)
+    expect(labelA?.id).toBe(`${inputA.id}::label`)
+    expect(inputA.getAttribute('data-part')).toBe('input')
+  })
+
+  it('keeps the parent field state inside a Field.Item', async () => {
+    const { document } = await ssrRenderToDom(
+      <Field.Root disabled invalid>
+        <Field.Item value="a">
+          <Field.Input data-testid="input-a" />
+        </Field.Item>
+      </Field.Root>,
+      { qwikLoader: true },
+    )
+
+    const input = document.querySelector('[data-testid="input-a"]') as HTMLInputElement
+    expect(input.hasAttribute('disabled')).toBe(true)
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+  })
 })

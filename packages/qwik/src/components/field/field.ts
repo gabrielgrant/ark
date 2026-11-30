@@ -14,6 +14,11 @@ export {
   type FieldInputProps as InputProps,
 } from './field-input.tsx'
 export {
+  FieldItem as Item,
+  type FieldItemBaseProps as ItemBaseProps,
+  type FieldItemProps as ItemProps,
+} from './field-item.tsx'
+export {
   FieldLabel as Label,
   type FieldLabelBaseProps as LabelBaseProps,
   type FieldLabelProps as LabelProps,

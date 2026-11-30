@@ -1,6 +1,7 @@
 export { FieldErrorText, type FieldErrorTextBaseProps, type FieldErrorTextProps } from './field-error-text.tsx'
 export { FieldHelperText, type FieldHelperTextBaseProps, type FieldHelperTextProps } from './field-helper-text.tsx'
 export { FieldInput, type FieldInputBaseProps, type FieldInputProps } from './field-input.tsx'
+export { FieldItem, type FieldItemBaseProps, type FieldItemProps } from './field-item.tsx'
 export { FieldLabel, type FieldLabelBaseProps, type FieldLabelProps } from './field-label.tsx'
 export {
   FieldRequiredIndicator,
