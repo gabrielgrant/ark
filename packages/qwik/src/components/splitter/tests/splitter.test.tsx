@@ -1,6 +1,7 @@
 import { $ } from '@qwik.dev/core'
 import { ssrRenderToDom } from '@qwik.dev/core/testing'
 import { describe, expect, it } from 'vitest'
+import { createSplitterRegistry } from '../create-splitter-registry.ts'
 import { ComponentUnderTest } from './basic.tsx'
 
 /**
@@ -54,5 +55,22 @@ describe('Splitter', () => {
       { qwikLoader: true },
     )
     expect(document.querySelector('[data-testid="root"]')).toBeTruthy()
+  })
+
+  it('renders the resize trigger indicator as a span inside the trigger', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest />, { qwikLoader: true })
+
+    const indicator = document.querySelector('[data-testid="indicator"]')
+    expect(indicator?.tagName.toLowerCase()).toBe('span')
+    expect(indicator?.getAttribute('data-part')).toBe('resize-trigger-indicator')
+    expect(indicator?.parentElement?.getAttribute('data-testid')).toBe('resize-trigger')
+  })
+
+  it('accepts a shared registry from createSplitterRegistry (client-only object)', async () => {
+    const registry = createSplitterRegistry()
+    const { document } = await ssrRenderToDom(<ComponentUnderTest registry={registry} />, { qwikLoader: true })
+
+    expect(document.querySelector('[data-testid="root"]')).toBeTruthy()
+    expect(document.querySelector('[data-testid="root"]')?.hasAttribute('registry')).toBe(false)
   })
 })

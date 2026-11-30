@@ -4,6 +4,7 @@ import { Slot, component$ } from '@qwik.dev/core'
 import type { Assign } from '../../types.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useSplitterContext } from './use-splitter-context.ts'
+import { SplitterResizeTriggerPropsProvider } from './use-splitter-resize-trigger-props-context.ts'
 
 const resizeTriggerPropKeys = ['disabled', 'id'] as const
 
@@ -27,6 +28,7 @@ export const SplitterResizeTrigger = component$<SplitterResizeTriggerProps>((pro
   }
 
   const api = useSplitterContext()
+  SplitterResizeTriggerPropsProvider(resizeTriggerProps)
   const triggerProps = api ? mergeProps(api.getResizeTriggerProps(resizeTriggerProps), rest) : rest
 
   return (

@@ -1,3 +1,8 @@
+export {
+  createSplitterRegistry,
+  type SplitterRegistryProps,
+  type SplitterRegistryReturn,
+} from './create-splitter-registry.ts'
 export { layout as getSplitterLayout } from '@zag-js/splitter'
 export type {
   ExpandCollapseDetails as SplitterExpandCollapseDetails,
@@ -11,6 +16,11 @@ export {
   type SplitterResizeTriggerBaseProps,
   type SplitterResizeTriggerProps,
 } from './splitter-resize-trigger.tsx'
+export {
+  SplitterResizeTriggerIndicator,
+  type SplitterResizeTriggerIndicatorBaseProps,
+  type SplitterResizeTriggerIndicatorProps,
+} from './splitter-resize-trigger-indicator.tsx'
 export { SplitterRoot, type SplitterRootBaseProps, type SplitterRootProps } from './splitter-root.tsx'
 export { splitterAnatomy } from './splitter.anatomy.ts'
 export { useSplitter, type UseSplitterProps, type UseSplitterReturn } from './use-splitter.ts'

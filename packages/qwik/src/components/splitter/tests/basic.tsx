@@ -15,7 +15,9 @@ export const ComponentUnderTest = (props: Partial<Splitter.RootProps>) => (
       id="a:b"
       aria-label="Resize"
       style={{ width: '8px', height: '100%', display: 'block' }}
-    />
+    >
+      <Splitter.ResizeTriggerIndicator data-testid="indicator" />
+    </Splitter.ResizeTrigger>
     <Splitter.Panel data-testid="panel-b" id="b">
       B
     </Splitter.Panel>

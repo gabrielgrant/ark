@@ -1,6 +1,6 @@
 import type { ExpandCollapseDetails, ResizeDetails, ResizeEndDetails } from '@zag-js/splitter'
 import { mergeProps } from '@zag-js/qwik'
-import { type QRL, Slot, component$ } from '@qwik.dev/core'
+import { type QRL, Slot, component$, noSerialize } from '@qwik.dev/core'
 import type { Assign } from '../../types.ts'
 import { useApiStore } from '../../utils/use-api-store.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
@@ -64,6 +64,9 @@ export interface SplitterRootProps extends Assign<HTMLProps<'div'>, SplitterRoot
 
 export const SplitterRoot = component$<SplitterRootProps>((props) => {
   const record = props as unknown as Record<string, unknown>
+
+  // R15: the registry is a class-instance/closure bag arriving as a plain prop
+  if (typeof record.registry === 'object' && record.registry !== null) noSerialize(record.registry)
 
   const api = useSplitter(() => {
     const machineProps: Record<string, unknown> = {}
