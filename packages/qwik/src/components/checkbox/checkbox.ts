@@ -5,6 +5,11 @@ export {
   type CheckboxControlProps as ControlProps,
 } from './checkbox-control.tsx'
 export {
+  CheckboxGroup as Group,
+  type CheckboxGroupBaseProps as GroupBaseProps,
+  type CheckboxGroupProps as GroupProps,
+} from './checkbox-group.tsx'
+export {
   CheckboxHiddenInput as HiddenInput,
   type CheckboxHiddenInputBaseProps as HiddenInputBaseProps,
   type CheckboxHiddenInputProps as HiddenInputProps,

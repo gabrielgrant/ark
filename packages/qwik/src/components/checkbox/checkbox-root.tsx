@@ -5,6 +5,7 @@ import type { Assign } from '../../types.ts'
 import { useApiStore } from '../../utils/use-api-store.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { CheckboxProvider } from './use-checkbox-context.ts'
+import { useCheckboxGroupContext } from './use-checkbox-group-context.ts'
 import { type UseCheckboxProps, useCheckbox } from './use-checkbox.ts'
 
 const machinePropKeys = [
@@ -37,6 +38,8 @@ export interface CheckboxRootProps extends Assign<HTMLProps<'label'>, CheckboxRo
 export const CheckboxRoot = component$<CheckboxRootProps>((props) => {
   const record = props as Record<string, unknown>
 
+  const group = useCheckboxGroupContext()
+
   const api = useCheckbox(() => {
     const machineProps: Record<string, unknown> = {}
     for (const key of machinePropKeys) {
@@ -50,7 +53,8 @@ export const CheckboxRoot = component$<CheckboxRootProps>((props) => {
         void qrl?.(details)
       }
     }
-    return machineProps as UseCheckboxProps
+    if (!group) return machineProps as UseCheckboxProps
+    return mergeProps(group.getItemProps({ value: machineProps.value as string | undefined }), machineProps) as UseCheckboxProps
   })
 
   const store = useApiStore(api)
