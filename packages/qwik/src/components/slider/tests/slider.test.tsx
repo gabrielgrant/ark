@@ -53,4 +53,12 @@ describe('Slider', () => {
     })
     expect(document.querySelector('[data-part="root"]')).toBeTruthy()
   })
+
+  it('does not leak largeStep onto the DOM', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest defaultValue={[50]} largeStep={20} />, {
+      qwikLoader: true,
+    })
+
+    expect(document.querySelector('[data-part="root"]')?.hasAttribute('largestep')).toBe(false)
+  })
 })

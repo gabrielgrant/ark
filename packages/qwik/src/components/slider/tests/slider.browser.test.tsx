@@ -43,3 +43,13 @@ it('invokes the onValueChange$ QRL as the thumb moves', async () => {
   await expect.poll(() => calls.length).toBeGreaterThan(0)
   expect(calls.at(-1)?.value).toEqual([51])
 })
+
+it('uses largeStep for PageUp', async () => {
+  const screen = await render(<ComponentUnderTest defaultValue={[50]} min={0} max={100} step={1} largeStep={25} />)
+  const thumb = screen.getByTestId('thumb-0')
+
+  await thumb.click()
+  await userEvent.keyboard('{PageUp}')
+
+  await expect.element(thumb).toHaveAttribute('aria-valuenow', '75')
+})

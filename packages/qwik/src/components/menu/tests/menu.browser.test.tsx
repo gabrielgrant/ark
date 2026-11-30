@@ -30,3 +30,20 @@ it('opens on trigger click, arrow-down highlights an item, click selects (fires 
   await expect.poll(() => calls.length).toBe(1)
   expect(calls[0]).toEqual({ value: 'copy' })
 })
+
+it('forwards initialFocusEl to the machine and consults it on open', async () => {
+  let calls = 0
+  const screen = await render(
+    <ComponentUnderTest
+      initialFocusEl={() => {
+        calls++
+        return null
+      }}
+    />,
+  )
+  const root = screen.container as HTMLElement
+
+  await screen.getByTestId('trigger').click()
+  await expect.poll(() => contentState(root)).toBe('open')
+  await expect.poll(() => calls).toBeGreaterThan(0)
+})

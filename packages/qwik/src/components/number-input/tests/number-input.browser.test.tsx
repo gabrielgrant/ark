@@ -1,4 +1,5 @@
 import { $ } from '@qwik.dev/core'
+import { userEvent } from '@vitest/browser/context'
 import { expect, it } from 'vitest'
 import { render } from 'vitest-browser-qwik'
 import { ComponentUnderTest } from './basic.tsx'
@@ -34,4 +35,16 @@ it('invokes the onValueChange$ QRL when the value changes', async () => {
 
   await expect.poll(() => calls.length).toBeGreaterThan(0)
   expect(calls.at(-1)?.value).toBe('1')
+})
+
+it('uses largeStep with Shift+ArrowUp and smallStep with Alt+ArrowUp', async () => {
+  const screen = await render(<ComponentUnderTest defaultValue="0" step={1} largeStep={25} smallStep={0.5} />)
+  const input = screen.getByTestId('input')
+
+  await input.click()
+  await userEvent.keyboard('{Shift>}{ArrowUp}{/Shift}')
+  await expect.element(input).toHaveValue('25')
+
+  await userEvent.keyboard('{Alt>}{ArrowUp}{/Alt}')
+  await expect.element(input).toHaveValue('25.5')
 })

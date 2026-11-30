@@ -1,6 +1,7 @@
 import { $ } from '@qwik.dev/core'
 import { ssrRenderToDom } from '@qwik.dev/core/testing'
 import { describe, expect, it } from 'vitest'
+import { Menu } from '../index.ts'
 import { ComponentUnderTest } from './basic.tsx'
 import { NestedMenu } from './nested.tsx'
 
@@ -49,5 +50,20 @@ describe('Menu', () => {
     expect(document.querySelector('[data-testid="trigger"]')).toBeTruthy()
     expect(document.querySelector('[data-testid="item-share"]')).toBeTruthy()
     expect(document.querySelector('[data-testid="sub-content"]')).toBeTruthy()
+  })
+
+  it('passes value to the context trigger and keeps it off the DOM props', async () => {
+    const { document } = await ssrRenderToDom(
+      <Menu.Root>
+        <Menu.ContextTrigger value="area-1" data-testid="context-trigger">
+          Right click
+        </Menu.ContextTrigger>
+      </Menu.Root>,
+      { qwikLoader: true },
+    )
+
+    const trigger = document.querySelector('[data-testid="context-trigger"]')
+    expect(trigger?.getAttribute('data-value')).toBe('area-1')
+    expect(trigger?.hasAttribute('value')).toBe(false)
   })
 })

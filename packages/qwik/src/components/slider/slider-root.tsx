@@ -17,6 +17,7 @@ const machinePropKeys = [
   'id',
   'ids',
   'invalid',
+  'largeStep',
   'max',
   'min',
   'minStepsBetweenThumbs',

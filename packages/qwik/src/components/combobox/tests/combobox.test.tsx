@@ -70,4 +70,11 @@ describe('Combobox', () => {
     const svelteItem = document.querySelector('[data-testid="item-svelte"]')
     expect(svelteItem?.hasAttribute('data-disabled')).toBe(true)
   })
+
+  it('forwards the loading prop to the machine', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest loading />, { qwikLoader: true })
+
+    expect(document.querySelector('[data-loading]')).toBeTruthy()
+    expect(document.querySelector('[data-part="root"]')?.hasAttribute('loading')).toBeFalsy()
+  })
 })

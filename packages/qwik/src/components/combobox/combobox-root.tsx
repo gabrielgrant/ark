@@ -36,6 +36,7 @@ const machinePropKeys = [
   'inputBehavior',
   'inputValue',
   'invalid',
+  'loading',
   'loopFocus',
   'multiple',
   'name',
