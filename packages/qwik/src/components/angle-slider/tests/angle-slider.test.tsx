@@ -11,6 +11,8 @@ describe('AngleSlider', () => {
     expect(document.querySelector('[data-part="label"]')).toBeTruthy()
     expect(document.querySelector('[data-testid="thumb"]')?.getAttribute('role')).toBe('slider')
     expect(document.querySelectorAll('[data-part="marker"]').length).toBe(2)
+    expect(document.querySelector('[data-part="marker"]')?.tagName.toLowerCase()).toBe('span')
+    expect(document.querySelector('[data-testid="value-text"]')?.tagName.toLowerCase()).toBe('span')
   })
 
   it('reflects a controlled value through SSR', async () => {

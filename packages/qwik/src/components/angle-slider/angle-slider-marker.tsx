@@ -8,8 +8,8 @@ const markerPropKeys = ['value'] as const
 
 const ownKeySet = new Set<string>(markerPropKeys)
 
-export interface AngleSliderMarkerBaseProps extends PolymorphicProps<'div'>, MarkerProps {}
-export interface AngleSliderMarkerProps extends HTMLProps<'div'>, AngleSliderMarkerBaseProps {}
+export interface AngleSliderMarkerBaseProps extends PolymorphicProps<'span'>, MarkerProps {}
+export interface AngleSliderMarkerProps extends HTMLProps<'span'>, AngleSliderMarkerBaseProps {}
 
 export const AngleSliderMarker = component$<AngleSliderMarkerProps>((props) => {
   const record = props as unknown as Record<string, unknown>
@@ -29,8 +29,8 @@ export const AngleSliderMarker = component$<AngleSliderMarkerProps>((props) => {
   const markerElProps = api ? mergeProps(api.getMarkerProps(markerProps), rest) : rest
 
   return (
-    <ark.div {...markerElProps}>
+    <ark.span {...markerElProps}>
       <Slot />
-    </ark.div>
+    </ark.span>
   )
 })

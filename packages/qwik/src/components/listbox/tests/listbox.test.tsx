@@ -10,6 +10,7 @@ describe('Listbox', () => {
     expect(document.querySelector('[data-part="root"]')?.tagName.toLowerCase()).toBe('div')
     expect(document.querySelector('[data-part="label"]')).toBeTruthy()
     expect(document.querySelectorAll('[data-part="item"]').length).toBe(4)
+    expect(document.querySelector('[data-part="item-text"]')?.tagName.toLowerCase()).toBe('span')
 
     const reactItem = document.querySelector('[data-testid="item-react"]')
     expect(reactItem?.getAttribute('aria-selected')).toBe('false')

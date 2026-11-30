@@ -4,8 +4,8 @@ import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useListboxContext } from './use-listbox-context.ts'
 import { useListboxItemPropsContext } from './use-listbox-item-props-context.ts'
 
-export interface ListboxItemTextBaseProps extends PolymorphicProps<'div'> {}
-export interface ListboxItemTextProps extends HTMLProps<'div'>, ListboxItemTextBaseProps {}
+export interface ListboxItemTextBaseProps extends PolymorphicProps<'span'> {}
+export interface ListboxItemTextProps extends HTMLProps<'span'>, ListboxItemTextBaseProps {}
 
 export const ListboxItemText = component$<ListboxItemTextProps>((props) => {
   const api = useListboxContext()
@@ -13,8 +13,8 @@ export const ListboxItemText = component$<ListboxItemTextProps>((props) => {
   const textProps = api ? mergeProps(api.getItemTextProps(itemProps), props) : props
 
   return (
-    <ark.div {...textProps}>
+    <ark.span {...textProps}>
       <Slot />
-    </ark.div>
+    </ark.span>
   )
 })

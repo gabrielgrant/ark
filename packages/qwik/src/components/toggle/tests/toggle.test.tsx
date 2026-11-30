@@ -11,6 +11,7 @@ describe('Toggle', () => {
     expect(document.querySelector('[data-part="indicator"]')).toBeTruthy()
 
     const indicator = document.querySelector('[data-testid="indicator"]') as HTMLElement
+    expect(indicator.tagName.toLowerCase()).toBe('span')
     expect(indicator.querySelector('span[hidden]')).toBeTruthy()
     expect(indicator.textContent).toContain('Off')
   })

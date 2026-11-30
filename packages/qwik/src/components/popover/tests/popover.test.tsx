@@ -26,6 +26,7 @@ describe('Popover', () => {
     const positioner = document.querySelector('[data-testid="positioner"]')
 
     expect(trigger?.getAttribute('aria-expanded')).toBe('true')
+    expect(title?.tagName.toLowerCase()).toBe('h2')
     expect(content?.hasAttribute('hidden')).toBe(false)
     expect(content?.getAttribute('data-state')).toBe('open')
     expect(content?.getAttribute('role')).toBe('dialog')
