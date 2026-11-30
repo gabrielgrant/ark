@@ -1,3 +1,4 @@
+import { component$, useSignal } from '@qwik.dev/core'
 import { ColorPicker, parseColor } from '../index.ts'
 
 /**
@@ -77,3 +78,17 @@ export const ComponentUnderTest = (props: ColorPicker.RootProps) => (
     <ColorPicker.HiddenInput data-testid="hidden-input" />
   </ColorPicker.Root>
 )
+
+export const DynamicSwatchFixture = component$(() => {
+  const swatch = useSignal('#ff0000')
+  return (
+    <ColorPicker.Root defaultValue={parseColor('#ff0000')}>
+      <button type="button" data-testid="flip" onClick$={() => (swatch.value = '#0000ff')}>
+        flip
+      </button>
+      <ColorPicker.Swatch value={swatch.value} data-testid="swatch">
+        <ColorPicker.SwatchIndicator data-testid="swatch-indicator">x</ColorPicker.SwatchIndicator>
+      </ColorPicker.Swatch>
+    </ColorPicker.Root>
+  )
+})

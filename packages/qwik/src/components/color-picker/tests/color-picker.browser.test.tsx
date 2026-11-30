@@ -2,7 +2,7 @@ import { $ } from '@qwik.dev/core'
 import { userEvent } from '@vitest/browser/context'
 import { expect, it } from 'vitest'
 import { render } from 'vitest-browser-qwik'
-import { ComponentUnderTest } from './basic.tsx'
+import { ComponentUnderTest, DynamicSwatchFixture } from './basic.tsx'
 
 /**
  * Keyboard interaction per R14 (zero-size draggable thumbs; pointer dragging
@@ -51,4 +51,14 @@ it('typing into a channel input updates the value text', async () => {
   await userEvent.keyboard('{Control>}a{/Control}0{Enter}')
 
   await expect.poll(() => root.querySelector('[data-testid="value-text"]')?.textContent).toContain('rgba(0,')
+})
+
+it('keeps the swatch indicator in sync when the swatch value prop changes', async () => {
+  const screen = await render(<DynamicSwatchFixture />)
+  const indicator = () => (screen.container as HTMLElement).querySelector('[data-testid="swatch-indicator"]')
+
+  await expect.poll(() => indicator()?.hasAttribute('hidden')).toBe(false)
+
+  await screen.getByTestId('flip').click()
+  await expect.poll(() => indicator()?.hasAttribute('hidden')).toBe(true)
 })

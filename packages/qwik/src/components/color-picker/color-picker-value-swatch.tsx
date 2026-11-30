@@ -1,6 +1,6 @@
 import type { SwatchProps } from '@zag-js/color-picker'
 import { mergeProps } from '@zag-js/qwik'
-import { Slot, component$ } from '@qwik.dev/core'
+import { Slot, component$, useStore } from '@qwik.dev/core'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { useColorPickerContext } from './use-color-picker-context.ts'
 import { ColorPickerSwatchPropsProvider } from './use-color-picker-swatch-props-context.ts'
@@ -35,7 +35,13 @@ export const ColorPickerValueSwatch = component$<ColorPickerValueSwatchProps>((p
 
   const swatchElProps = api ? mergeProps(api.getSwatchProps(swatchProps), rest) : rest
 
-  ColorPickerSwatchPropsProvider(swatchProps)
+  const swatchPropsStore = useStore<SwatchProps>(
+    { value: swatchProps.value, respectAlpha: swatchProps.respectAlpha },
+    { deep: false },
+  )
+  swatchPropsStore.value = swatchProps.value
+  swatchPropsStore.respectAlpha = swatchProps.respectAlpha
+  ColorPickerSwatchPropsProvider(swatchPropsStore)
 
   return (
     <ark.span {...swatchElProps}>
