@@ -12,6 +12,8 @@ const ownKeySet = new Set<string>(itemPropKeys)
 export interface DateInputSegmentBaseProps extends PolymorphicProps<'span'>, Pick<SegmentProps, 'segment'> {}
 export interface DateInputSegmentProps extends HTMLProps<'span'>, DateInputSegmentBaseProps {}
 
+type IndexedSegment = SegmentProps['segment'] & { index?: number }
+
 export const DateInputSegment = component$<DateInputSegmentProps>((props) => {
   const record = props as unknown as Record<string, unknown>
   const segmentProp = record.segment as DateSegment
@@ -21,14 +23,18 @@ export const DateInputSegment = component$<DateInputSegmentProps>((props) => {
 
   /**
    * The segment passed in as a prop can go stale (it is usually captured once
-   * from `getSegments()` by the caller, e.g. in `DateInput.SegmentContext`);
-   * re-derive the current segment from the live api on every render so the
-   * displayed text tracks machine updates. Recomputed per render -- no
-   * memoization needed (see rule R13: never render a machine-derived value as
-   * a `<Slot>` fallback, it goes stale against the noSerialize api store).
+   * from `getSegments()` by the caller); re-derive the current segment from
+   * the live api on every render so the displayed text tracks machine updates.
+   * `type` alone doesn't identify a segment, since multiple segments can share
+   * it (e.g. `literal`), so the segment is resolved by its position in the
+   * list (the `index` `<DateInput.SegmentGroup>` attaches). Recomputed per
+   * render -- no memoization needed (see rule R13: never render a
+   * machine-derived value as a `<Slot>` fallback, it goes stale against the
+   * noSerialize api store).
    */
+  const index = (segmentProp as IndexedSegment).index
   const currentSegment = api
-    ? (api.getSegments(segmentGroupProps).find((s) => s.type === segmentProp.type) ?? segmentProp)
+    ? ((typeof index === 'number' ? api.getSegments(segmentGroupProps)[index] : undefined) ?? segmentProp)
     : segmentProp
 
   const rest: Record<string, unknown> = {}

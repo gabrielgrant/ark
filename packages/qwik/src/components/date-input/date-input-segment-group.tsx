@@ -1,4 +1,4 @@
-import type { SegmentGroupProps } from '@zag-js/date-input'
+import type { DateSegment, SegmentGroupProps } from '@zag-js/date-input'
 import { mergeProps } from '@zag-js/qwik'
 import { Slot, component$ } from '@qwik.dev/core'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
@@ -48,8 +48,8 @@ export const DateInputSegmentGroup = component$<DateInputSegmentGroupProps>((pro
 
   return (
     <ark.div {...segmentGroupElProps}>
-      {segments.map((segment) => (
-        <DateInputSegment key={segment.type} segment={segment} />
+      {segments.map((segment, index) => (
+        <DateInputSegment key={index} segment={{ ...segment, index } as DateSegment} />
       ))}
       <Slot />
     </ark.div>

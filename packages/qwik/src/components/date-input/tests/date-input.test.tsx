@@ -91,4 +91,20 @@ describe('DateInput', () => {
 
     expect(document.querySelector('[data-part="root"]')).toBeTruthy()
   })
+
+  it('renders each literal segment with its own text (segments resolved by index, not type)', async () => {
+    const { document } = await ssrRenderToDom(
+      <ComponentUnderTest
+        granularity="minute"
+        defaultValue={[parseZonedDateTime('2024-06-15T13:45[America/New_York]')]}
+      />,
+      { qwikLoader: true },
+    )
+
+    const parts = Array.from(document.querySelectorAll('[data-part="segment"]'))
+    const literals = parts.filter((el) => el.getAttribute('data-type') === 'literal')
+    expect(literals.length).toBeGreaterThan(2)
+    expect(new Set(literals.map((el) => el.textContent)).size).toBeGreaterThan(1)
+    expect(parts.map((el) => el.textContent).join('')).toMatch(/^6\/15\/2024, .*5:45.*PM/)
+  })
 })
