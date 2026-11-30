@@ -6,7 +6,7 @@ import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 export interface TrapOptions
   extends Pick<
     FocusTrapOptions,
-    'initialFocus' | 'fallbackFocus' | 'returnFocusOnDeactivate' | 'setReturnFocus'
+    'initialFocus' | 'fallbackFocus' | 'returnFocusOnDeactivate' | 'setReturnFocus' | 'persistentElements'
   > {
   /**
    * Whether the focus trap is disabled.
@@ -41,14 +41,18 @@ const ownKeySet = new Set<string>([
   'fallbackFocus',
   'returnFocusOnDeactivate',
   'setReturnFocus',
+  'persistentElements',
 ])
 
 /**
- * `initialFocus`/`fallbackFocus`/`setReturnFocus` stay plain-function-only
+ * `initialFocus`/`fallbackFocus`/`setReturnFocus`/`persistentElements` stay plain-function-only
  * (R12): the underlying `trapFocus` (`@zag-js/focus-trap`) calls them
  * synchronously to resolve the element to focus, so there is no
  * "compose both, fire-and-forget" QRL variant to offer for them, unlike
  * `onActivate`/`onDeactivate` (pure notifications).
+ *
+ * `persistentElements` is an array of getter functions, which Qwik cannot
+ * serialize as a component prop: pass it as `noSerialize([() => el])` (R15).
  */
 export const FocusTrap = component$<FocusTrapProps>((props) => {
   const record = props as unknown as Record<string, unknown>
@@ -72,6 +76,7 @@ export const FocusTrap = component$<FocusTrapProps>((props) => {
       fallbackFocus: record.fallbackFocus as FocusTrapOptions['fallbackFocus'],
       returnFocusOnDeactivate: record.returnFocusOnDeactivate as boolean | undefined,
       setReturnFocus: record.setReturnFocus as FocusTrapOptions['setReturnFocus'],
+      persistentElements: record.persistentElements as FocusTrapOptions['persistentElements'],
       onActivate: plainActivate || qrlActivate ? () => {
         plainActivate?.()
         void qrlActivate?.()

@@ -1,4 +1,4 @@
-import { $ } from '@qwik.dev/core'
+import { $, noSerialize } from '@qwik.dev/core'
 import { whenMachinesStarted } from '@zag-js/qwik'
 import { userEvent } from '@vitest/browser/context'
 import { expect, it } from 'vitest'
@@ -40,4 +40,39 @@ it('does not trap focus when disabled', async () => {
   await whenMachinesStarted()
   expect(trap.contains(document.activeElement)).toBe(false)
   expect(calls).toEqual([])
+})
+
+it('allows focus to move to a persistent element outside the trap', async () => {
+  const outside = document.createElement('button')
+  outside.type = 'button'
+
+  try {
+    const screen = await render(<ComponentUnderTest persistentElements={noSerialize([() => outside])} />)
+    document.body.append(outside)
+    const trap = screen.getByTestId('trap').element() as HTMLElement
+    await expect.poll(() => trap.contains(document.activeElement)).toBe(true)
+
+    outside.focus()
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(document.activeElement).toBe(outside)
+  } finally {
+    outside.remove()
+  }
+})
+
+it('pulls focus back into the trap from a non-persistent outside element', async () => {
+  const outside = document.createElement('button')
+  outside.type = 'button'
+
+  try {
+    const screen = await render(<ComponentUnderTest />)
+    document.body.append(outside)
+    const trap = screen.getByTestId('trap').element() as HTMLElement
+    await expect.poll(() => trap.contains(document.activeElement)).toBe(true)
+
+    outside.focus()
+    await expect.poll(() => trap.contains(document.activeElement)).toBe(true)
+  } finally {
+    outside.remove()
+  }
 })
