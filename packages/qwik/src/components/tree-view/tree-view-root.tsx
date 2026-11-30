@@ -13,7 +13,7 @@ import { type JSXOutput, type QRL, Slot, component$, noSerialize, useStore } fro
 import type { Assign } from '../../types.ts'
 import { type RenderStrategyProps, RenderStrategyProvider } from '../../utils/render-strategy.ts'
 import { useApiStore } from '../../utils/use-api-store.ts'
-import type { TreeNode } from '../collection.ts'
+import type { TreeNode } from '../collection/index.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { TreeViewProvider } from './use-tree-view-context.ts'
 import { type UseTreeViewProps, useTreeView } from './use-tree-view.ts'

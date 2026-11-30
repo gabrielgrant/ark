@@ -10,7 +10,7 @@ import { type JSXOutput, type QRL, Slot, component$, noSerialize, useStore } fro
 import type { Assign } from '../../types.ts'
 import { useApiStore } from '../../utils/use-api-store.ts'
 import { type RenderStrategyProps, RenderStrategyProvider } from '../../utils/render-strategy.ts'
-import type { CollectionItem } from '../collection.ts'
+import type { CollectionItem } from '../collection/index.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { PresenceProvider, type UsePresenceProps, usePresence } from '../presence/index.ts'
 import { ComboboxProvider } from './use-combobox-context.ts'

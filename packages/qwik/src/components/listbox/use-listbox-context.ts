@@ -1,6 +1,6 @@
 import { createContext } from '../../utils/create-context.ts'
 import type { ApiStore } from '../../utils/use-api-store.ts'
-import type { CollectionItem } from '../collection.ts'
+import type { CollectionItem } from '../collection/index.ts'
 import type { UseListboxReturn } from './use-listbox.ts'
 
 export interface ListboxApiStore extends ApiStore<UseListboxReturn<CollectionItem>> {}

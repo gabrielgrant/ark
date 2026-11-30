@@ -8,7 +8,7 @@ export type {
   SelectionDetails,
   ValueChangeDetails,
 } from '@zag-js/combobox'
-export type { CollectionItem, ListCollection } from '../collection.ts'
+export type { CollectionItem, ListCollection } from '../collection/index.ts'
 export {
   ComboboxClearTrigger as ClearTrigger,
   type ComboboxClearTriggerBaseProps as ClearTriggerBaseProps,

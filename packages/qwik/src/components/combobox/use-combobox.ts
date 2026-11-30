@@ -4,7 +4,7 @@ import { useId } from '@qwik.dev/core'
 import { useEnvironmentContext } from '../../providers/environment/index.ts'
 import { useLocaleContext } from '../../providers/locale/index.ts'
 import type { Optional } from '../../types.ts'
-import type { CollectionItem, ListCollection } from '../collection.ts'
+import type { CollectionItem, ListCollection } from '../collection/index.ts'
 import { useFieldContext } from '../field/use-field-context.ts'
 
 export interface UseComboboxProps<T extends CollectionItem>

@@ -3,7 +3,7 @@ import type { HighlightChangeDetails, OpenChangeDetails, ValueChangeDetails } fr
 import { type JSXOutput, type QRL, Slot, component$, noSerialize } from '@qwik.dev/core'
 import type { Assign } from '../../types.ts'
 import { useApiStore } from '../../utils/use-api-store.ts'
-import type { TreeNode } from '../collection.ts'
+import type { TreeNode } from '../collection/index.ts'
 import { type HTMLProps, type PolymorphicProps, ark } from '../factory.tsx'
 import { CascadeSelectProvider } from './use-cascade-select-context.ts'
 import { type UseCascadeSelectProps, useCascadeSelect } from './use-cascade-select.ts'
