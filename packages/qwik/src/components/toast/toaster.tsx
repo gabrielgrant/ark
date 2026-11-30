@@ -10,7 +10,13 @@ import { useToastGroup } from './use-toast-group.ts'
 export type ToastOptions = toast.Options<JSXOutput>
 
 export interface ToasterBaseProps extends PolymorphicProps<'div'>, Omit<toast.GroupProps, 'id' | 'store'> {
-  toaster: CreateToasterReturn
+  // biome-ignore lint/suspicious/noExplicitAny: the store's toast content type is the caller's choice
+  toaster: CreateToasterReturn<any>
+  /**
+   * The human-readable label for the toast region.
+   * @default "Notifications"
+   */
+  label?: string | undefined
   /**
    * Renders a single toast's markup, given its options. Invoked synchronously
    * during `Toaster`'s own render (once per visible toast) — NOT a QRL, so it
@@ -34,6 +40,8 @@ export interface ToasterBaseProps extends PolymorphicProps<'div'>, Omit<toast.Gr
 }
 export interface ToasterProps extends Assign<HTMLProps<'div'>, ToasterBaseProps> {}
 
+const ownKeySet = new Set<string>(['toaster', 'renderToast', 'dir', 'getRootNode', 'label'])
+
 /**
  * SSR / serialization caveats (PLAN.md R2/R15):
  * - `toaster` (the `createToaster` store) and `renderToast` (the render
@@ -55,20 +63,24 @@ export interface ToasterProps extends Assign<HTMLProps<'div'>, ToasterBaseProps>
 export const Toaster = component$<ToasterProps>((props) => {
   const record = props as unknown as Record<string, unknown>
 
-  const toaster = record.toaster as CreateToasterReturn
+  const toaster = record.toaster as CreateToasterReturn<JSXOutput>
   noSerialize(toaster)
 
   const renderToast = record.renderToast as (toastValue: ToastOptions) => JSXOutput
   noSerialize(renderToast)
 
-  const group = useToastGroup(() => ({ store: toaster as unknown as toast.Store }))
+  const group = useToastGroup(() => ({
+    store: toaster as unknown as toast.Store,
+    dir: record.dir as toast.GroupProps['dir'],
+    getRootNode: record.getRootNode as toast.GroupProps['getRootNode'],
+  }))
 
   const rest: Record<string, unknown> = {}
   for (const key in record) {
-    if (key !== 'toaster' && key !== 'renderToast') rest[key] = record[key]
+    if (!ownKeySet.has(key)) rest[key] = record[key]
   }
 
-  const groupProps = mergeProps(group.api.getGroupProps(), rest)
+  const groupProps = mergeProps(group.api.getGroupProps({ label: record.label as string | undefined }), rest)
   const items = group.api.getToasts()
 
   return (

@@ -6,6 +6,8 @@ import { useLocaleContext } from '../../providers/locale/index.ts'
 
 export interface UseToastGroupProps {
   store: toast.Store
+  dir?: toast.GroupProps['dir']
+  getRootNode?: toast.GroupProps['getRootNode']
 }
 export interface UseToastGroupReturn {
   api: toast.GroupApi<PropTypes>
@@ -23,9 +25,9 @@ export const useToastGroup = (props: () => UseToastGroupProps): UseToastGroupRet
     () =>
       ({
         id,
-        dir: locale.dir,
-        getRootNode: env.getRootNode,
         ...props(),
+        dir: props().dir ?? locale.dir,
+        getRootNode: props().getRootNode ?? env.getRootNode,
       }) as toast.GroupProps,
   )
 

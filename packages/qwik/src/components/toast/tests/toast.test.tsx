@@ -46,4 +46,40 @@ describe('Toaster', () => {
 
     expect(document.querySelector('[role="region"]')).toBeTruthy()
   })
+
+  it('uses the label prop for the region aria-label', async () => {
+    const toaster = createToaster({ placement: 'top-end' })
+    const { document } = await ssrRenderToDom(
+      <Toaster toaster={toaster} label="Alerts" renderToast={() => <div />} />,
+      { qwikLoader: true },
+    )
+
+    const region = document.querySelector('[role="region"]')
+    expect(region?.getAttribute('aria-label')).toMatch(/^Alerts, top-end/)
+    expect(region?.hasAttribute('label')).toBe(false)
+  })
+
+  it('defaults the region label to Notifications', async () => {
+    const toaster = createToaster({ placement: 'top-end' })
+    const { document } = await ssrRenderToDom(<Toaster toaster={toaster} renderToast={() => <div />} />, {
+      qwikLoader: true,
+    })
+
+    expect(document.querySelector('[role="region"]')?.getAttribute('aria-label')).toMatch(/^Notifications, top-end/)
+  })
+
+  it('forwards the dir prop to the group machine', async () => {
+    const toaster = createToaster({ placement: 'top-end' })
+    const { document } = await ssrRenderToDom(<Toaster toaster={toaster} dir="rtl" renderToast={() => <div />} />, {
+      qwikLoader: true,
+    })
+
+    expect(document.querySelector('[role="region"]')?.getAttribute('dir')).toBe('rtl')
+  })
+
+  it('accepts a typed toaster via the createToaster generic', () => {
+    const toaster = createToaster<string>({ placement: 'top-end' })
+    toaster.create({ title: 'typed' })
+    expect(toaster.getVisibleToasts().length).toBe(1)
+  })
 })

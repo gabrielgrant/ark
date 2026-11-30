@@ -12,8 +12,8 @@ export interface CreateToasterProps extends Partial<toast.StoreProps> {
  * class-instance-prop pattern) and passed into `<Toaster toaster={toaster}>`.
  * See `toaster.tsx` for the Qwik-specific SSR caveats.
  */
-export interface CreateToasterReturn extends toast.Store<JSXOutput> {}
+export type CreateToasterReturn<T = JSXOutput> = toast.Store<T>
 
-export const createToaster = (props: CreateToasterProps): CreateToasterReturn => {
+export const createToaster = <T = JSXOutput>(props: CreateToasterProps): CreateToasterReturn<T> => {
   return toast.createStore(props)
 }
