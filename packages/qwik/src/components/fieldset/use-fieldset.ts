@@ -1,4 +1,4 @@
-import { dataAttr } from '@zag-js/dom-query'
+import { dataAttr } from '../../utils/attr.ts'
 import { type Signal, useId, useSignal, useVisibleTask$ } from '@qwik.dev/core'
 import { parts } from './fieldset.anatomy.ts'
 

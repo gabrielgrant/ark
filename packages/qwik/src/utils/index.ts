@@ -1,3 +1,4 @@
+export { ariaAttr, dataAttr } from './attr.ts'
 export { mergeProps } from '@zag-js/qwik'
 export { createContext, type CreateContextOptions, type CreateContextReturn } from './create-context.ts'
 export { createSplitProps } from './create-split-props.ts'
