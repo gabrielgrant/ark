@@ -2,6 +2,7 @@ import { ssrRenderToDom } from '@qwik.dev/core/testing'
 import { describe, expect, it } from 'vitest'
 import { Checkbox } from '../../checkbox/index.ts'
 import { Field } from '../index.ts'
+import { AutoresizeFixture } from './basic.tsx'
 
 const ComponentUnderTest = (props: Field.RootProps) => (
   <Field.Root {...props}>
@@ -136,5 +137,16 @@ describe('Field', () => {
     const input = document.querySelector('[data-testid="input-a"]') as HTMLInputElement
     expect(input.hasAttribute('disabled')).toBe(true)
     expect(input.getAttribute('aria-invalid')).toBe('true')
+  })
+
+  it('disables native resizing on an autoresize textarea and does not leak the prop', async () => {
+    const on = await ssrRenderToDom(<AutoresizeFixture autoresize />, { qwikLoader: true })
+    const textarea = on.document.querySelector('[data-testid="textarea"]') as HTMLTextAreaElement
+    expect(textarea.getAttribute('style')).toContain('resize:none')
+    expect(textarea.hasAttribute('autoresize')).toBe(false)
+
+    const off = await ssrRenderToDom(<AutoresizeFixture />, { qwikLoader: true })
+    const plain = off.document.querySelector('[data-testid="textarea"]') as HTMLTextAreaElement
+    expect(plain.getAttribute('style') ?? '').not.toContain('resize')
   })
 })
