@@ -22,6 +22,7 @@
     "./environment": "./src/providers/environment/index.ts",
     "./factory": "./src/components/factory.tsx",
     "./hotkeys": "./src/providers/hotkeys/index.ts",
+    "./interaction": "./src/providers/interaction/index.ts",
     "./locale": "./src/providers/locale/index.ts",
     "./*": "./src/components/*/index.ts"
   },
