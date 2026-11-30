@@ -15,14 +15,30 @@ established **empirically** (by running tests, not by reading docs) — do not
 `@ark-ui/react|solid|vue|svelte` (~60 headless components over Zag.js state
 machines), built on the **`@zag-js/qwik`** framework adapter.
 
-**Status: COMPONENT SURFACE COMPLETE — 60 component directories, 293 headless
-tests + browser interaction suites, every commit individually gated
-(typecheck / lint / headless / browser). Remaining work: infrastructure steps
-I2 (library build), I4 (EnvironmentProvider SSR), I5 (asChild), I6
-(interaction provider); website wiring (Phase 4); upstream filings; and the
-zag-adapter fixes listed in Part 5 #0–#0c — #0/#0b/#0c are RESOLVED by the
-rebased adapter branch `claude/confident-sagan-d2abxy` (Qwik 2.0.0-rc.4 +
-Vite 8.3.5, zag 1.47.0); see the updated Part 5.**
+**Status (2026-11-30): rebased onto chakra-ui/ark main (zag 1.49.0) and at
+export parity with react/solid/vue except the deliberate R6 omissions
+(RootProvider / render-prop Context parts, incl. `Checkbox.GroupProvider`).
+Stack: Qwik 2.0.0-rc.5, Vite 8.4.0, vitest 4.x (vitest-browser-qwik 0.3.11
+peers on vitest ^4; the rest of the repo is on vitest 5). 63 component
+directories + providers (environment, locale, hotkeys, interaction) +
+collection; headless 410 tests, browser 169 passed / 2 skipped (both skips
+documented in Part 5: #0q upstream Qwik dispatch bug, #1 SSR wake Q24).
+`check:zag` and `check:anatomy` pass with qwik included (check:exports
+leaves qwik out for the R6 reason, as it already leaves svelte out).
+Remaining work: I2 (library build), I4 (EnvironmentProvider SSR), I5
+(asChild); website wiring (Phase 4); upstream filings; Part 5 #1.**
+
+Correction to earlier status text: the June "component surface complete"
+claim was overstated. A 2026-11-30 export audit against react/solid/vue
+found parts that existed upstream in June but were never ported
+(Checkbox.Group, Combobox.Empty, Field.Item, Pagination First/LastTrigger,
+Splitter.ResizeTriggerIndicator + createSplitterRegistry, Tour.Actions +
+useTour + wait helpers, TreeView NodeCheckbox/NodeCheckboxIndicator/
+NodeRenameInput, useStepsItemContext, useListCollection/useAsyncList, the
+interaction provider) plus upstream additions since June (Toc, Swap,
+hotkeys, ~35 framework fixes). All are now ported. Re-run that audit (diff
+each `components/*/index.ts` export list against react ∩ solid ∩ vue) after
+every upstream sync.
 
 | Concern | Status |
 | --- | --- |
@@ -41,7 +57,10 @@ Vite 8.3.5, zag 1.47.0); see the updated Part 5.**
 | Remaining ~57 components, website, release | ❌ Phases 2–4 |
 
 **Key dependency fact:** `@zag-js/qwik` is an **unpublished fork** (version
-`1.42.0`) living on a branch of the `zag` repo. It is NOT on npm. See Part 1 —
+`1.42.0`) living on a branch of the `zag` repo; use branch
+`claude/adapter-on-zag-1.49` (the adapter branch `claude/confident-sagan-d2abxy`
+merged with upstream zag main, machines 1.49.0) so machine versions match
+ark main's pins. It is NOT on npm. See Part 1 —
 a fresh `bun install` fails without the bootstrap step.
 
 ---
@@ -58,7 +77,7 @@ install fails until you link the local Zag checkout.
    ```bash
    # layout must be:  <parent>/ark  and  <parent>/zag
    git clone https://github.com/gabrielgrant/zag ../zag
-   cd ../zag && git checkout claude/confident-sagan-d2abxy   # the Qwik adapter branch (Qwik 2.0.0-rc.4 + Vite 8.3.5, zag machines 1.47.0)
+   cd ../zag && git checkout claude/adapter-on-zag-1.49   # adapter branch + upstream zag main (machines 1.49.0); the adapter-only branch claude/confident-sagan-d2abxy is still on 1.47.0
    ```
 
    The adapter lives at `zag/packages/frameworks/qwik`. **Treat the zag repo
@@ -655,7 +674,26 @@ broken, that is a Zag-adapter fix — discuss before changing zag.
 4. **Qwik 2 beta churn** — pin `@qwik.dev/core` exactly; expect breakage on
    bumps (`_waitUntilRendered`/internal APIs used by the zag adapter are
    especially at risk).
-5. **`Checkbox.Group` parity gap** (I1).
+5. ~~`Checkbox.Group` parity gap (I1)~~ — ported 2026-11-30
+   (`Checkbox.GroupProvider` omitted per R6).
+6. **Deliberate API deviations from upstream** (all documented in code):
+   - `Select.ValueText` / `NumberInput.ValueText` render the machine value
+     followed by slotted children; upstream lets children *replace* the
+     value. Re-verified 2026-11-30 after R21: `<Slot>{api.value}</Slot>`
+     still goes stale (shows 5 after the value became 6), so R13 stands.
+   - `Tour.Actions` takes `renderActions(actions)` (CSR-only) instead of
+     children-as-function, like `Toaster`'s `renderToast`.
+   - `FocusTrap.persistentElements` must be passed as `noSerialize([...])`.
+   - `createSplitterRegistry` registries are client-only (closures;
+     `noSerialize`d at the Root boundary).
+   - Hotkeys and interaction hooks attach to `globalThis.document`, not the
+     environment root node (R20), and return `ReadonlySignal`s; hotkey
+     commands accept `action$` QRLs.
+   - `useListCollection` / `useListSelection` / `useAsyncList` actions are
+     QRLs; after SSR resume, mutators fall back to default
+     `itemToString`/`itemToValue` until the owning component re-renders
+     (function options cannot cross serialization).
+   - Swap has no `hideMode` (upstream uses it only for React `<Activity>`).
 
 ## Part 6 — Testing quick reference
 
