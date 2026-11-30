@@ -9,3 +9,19 @@ export const ComponentUnderTest = (props: Checkbox.RootProps) => (
     <Checkbox.HiddenInput />
   </Checkbox.Root>
 )
+
+const fruits = ['apple', 'banana', 'cherry']
+
+export const GroupFixture = (props: Checkbox.GroupProps) => (
+  <Checkbox.Group data-testid="group" {...props}>
+    {fruits.map((fruit) => (
+      <Checkbox.Root key={fruit} value={fruit} data-testid={`root-${fruit}`}>
+        <Checkbox.Label>{fruit}</Checkbox.Label>
+        <Checkbox.Control data-testid={`control-${fruit}`}>
+          <Checkbox.Indicator>✓</Checkbox.Indicator>
+        </Checkbox.Control>
+        <Checkbox.HiddenInput data-testid={`input-${fruit}`} />
+      </Checkbox.Root>
+    ))}
+  </Checkbox.Group>
+)

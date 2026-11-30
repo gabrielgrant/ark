@@ -3,6 +3,7 @@ export type {
   CheckedState as CheckboxCheckedState,
 } from '@zag-js/checkbox'
 export { CheckboxControl, type CheckboxControlBaseProps, type CheckboxControlProps } from './checkbox-control.tsx'
+export { CheckboxGroup, type CheckboxGroupBaseProps, type CheckboxGroupProps } from './checkbox-group.tsx'
 export {
   CheckboxHiddenInput,
   type CheckboxHiddenInputBaseProps,
@@ -17,6 +18,8 @@ export { CheckboxLabel, type CheckboxLabelBaseProps, type CheckboxLabelProps } f
 export { CheckboxRoot, type CheckboxRootBaseProps, type CheckboxRootProps } from './checkbox-root.tsx'
 export { checkboxAnatomy } from './checkbox.anatomy.ts'
 export { useCheckbox, type UseCheckboxProps, type UseCheckboxReturn } from './use-checkbox.ts'
+export { useCheckboxGroup, type UseCheckboxGroupProps, type UseCheckboxGroupReturn } from './use-checkbox-group.ts'
+export { useCheckboxGroupContext, type UseCheckboxGroupContext } from './use-checkbox-group-context.ts'
 export { useCheckboxContext, type UseCheckboxContext } from './use-checkbox-context.ts'
 
 export * as Checkbox from './checkbox.ts'
