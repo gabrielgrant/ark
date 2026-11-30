@@ -64,4 +64,34 @@ describe('Field', () => {
     expect(input?.hasAttribute('disabled')).toBe(true)
     expect(input?.getAttribute('aria-invalid')).toBe('true')
   })
+
+  it('puts ids.root on the root and ids.control on the control', async () => {
+    const { document } = await ssrRenderToDom(
+      <Field.Root ids={{ root: 'my-root', control: 'my-control' }}>
+        <Field.Label>Label</Field.Label>
+        <Field.Input data-testid="input" />
+      </Field.Root>,
+      { qwikLoader: true },
+    )
+
+    const root = document.querySelector('[data-part="root"]')
+    const label = document.querySelector('[data-part="label"]')
+    const input = document.querySelector('[data-testid="input"]') as HTMLInputElement
+    expect(root?.id).toBe('my-root')
+    expect(input.id).toBe('my-control')
+    expect(label?.getAttribute('for')).toBe('my-control')
+  })
+
+  it('uses distinct default ids for root and control', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest id="abc" />, { qwikLoader: true })
+
+    expect(document.querySelector('[data-part="root"]')?.id).toBe('field::abc')
+    expect((document.querySelector('[data-testid="input"]') as HTMLInputElement).id).toBe('abc')
+  })
+
+  it('omits aria-describedby when there is no helper or error text yet', async () => {
+    const { document } = await ssrRenderToDom(<ComponentUnderTest />, { qwikLoader: true })
+
+    expect(document.querySelector('[data-testid="input"]')?.hasAttribute('aria-describedby')).toBe(false)
+  })
 })

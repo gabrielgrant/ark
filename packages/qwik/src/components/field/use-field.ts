@@ -1,4 +1,4 @@
-import { ariaAttr, dataAttr } from '@zag-js/dom-query'
+import { ariaAttr, dataAttr } from '../../utils/attr.ts'
 import { type Signal, useId, useSignal, useVisibleTask$ } from '@qwik.dev/core'
 import { useFieldsetContext } from '../fieldset/use-fieldset-context.ts'
 import { parts } from './field.anatomy.ts'
@@ -59,7 +59,8 @@ export const useField = (props: () => UseFieldProps) => {
   const required = Boolean(fieldProps.required)
   const readOnly = Boolean(fieldProps.readOnly)
 
-  const rootId = fieldProps.ids?.control ?? `field::${id}`
+  const rootId = fieldProps.ids?.root ?? `field::${id}`
+  const controlId = fieldProps.ids?.control ?? id
   const errorTextId = fieldProps.ids?.errorText ?? `field::${id}::error-text`
   const helperTextId = fieldProps.ids?.helperText ?? `field::${id}::helper-text`
   const labelId = fieldProps.ids?.label ?? `field::${id}::label`
@@ -86,31 +87,29 @@ export const useField = (props: () => UseFieldProps) => {
     { strategy: 'document-ready' },
   )
 
-  const labelIds = () => {
-    const ids: string[] = []
-    if (hasErrorTextSig.value && invalid) ids.push(errorTextId)
-    if (hasHelperTextSig.value) ids.push(helperTextId)
-    return ids
-  }
+  const errorMessageId = hasErrorTextSig.value && invalid ? errorTextId : undefined
+  const describedById =
+    [errorMessageId, hasHelperTextSig.value ? helperTextId : undefined].filter(Boolean).join(' ') || undefined
 
-  const targetControlId = fieldProps.target ? `field::${id}::item::${fieldProps.target}` : undefined
+  const targetControlId = fieldProps.target ? `field::${controlId}::item::${fieldProps.target}` : undefined
 
   const getControlProps = (): Record<string, any> => ({
-    'aria-describedby': labelIds().join(' ') || undefined,
+    'aria-describedby': describedById,
     'aria-invalid': ariaAttr(invalid),
     'data-invalid': dataAttr(invalid),
     'data-required': dataAttr(required),
     'data-readonly': dataAttr(readOnly),
-    id,
+    id: controlId,
     required,
     disabled,
     readOnly: readOnly || undefined,
   })
 
   return {
-    ariaDescribedby: labelIds().join(' '),
+    ariaDescribedby: describedById,
     ids: {
-      control: id,
+      root: rootId,
+      control: controlId,
       label: labelId,
       errorText: errorTextId,
       helperText: helperTextId,
@@ -137,7 +136,7 @@ export const useField = (props: () => UseFieldProps) => {
       'data-invalid': dataAttr(invalid),
       'data-readonly': dataAttr(readOnly),
       'data-required': dataAttr(required),
-      for: targetControlId ?? id,
+      for: targetControlId ?? controlId,
     }),
     getControlProps,
     getInputProps: (): Record<string, any> => ({ ...getControlProps(), ...parts.input.attrs }),
