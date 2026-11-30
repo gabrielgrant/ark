@@ -92,11 +92,25 @@ export const FilterableCombobox = component$(() => {
               <Combobox.ItemText>{item.label}</Combobox.ItemText>
             </Combobox.Item>
           ))}
+          <Combobox.Empty data-testid="empty">No results</Combobox.Empty>
         </Combobox.Content>
       </Combobox.Positioner>
     </Combobox.Root>
   )
 })
+
+const emptyCollection = createListCollection<Framework>({ items: [] })
+
+export const EmptyComboboxFixture = () => (
+  <Combobox.Root collection={emptyCollection} defaultOpen>
+    <Combobox.Input data-testid="input" />
+    <Combobox.Positioner>
+      <Combobox.Content>
+        <Combobox.Empty data-testid="empty">No results</Combobox.Empty>
+      </Combobox.Content>
+    </Combobox.Positioner>
+  </Combobox.Root>
+)
 
 export const PositionRerenderFixture = component$(() => {
   const tick = useSignal(0)

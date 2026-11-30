@@ -1,7 +1,7 @@
 import { $ } from '@qwik.dev/core'
 import { ssrRenderToDom } from '@qwik.dev/core/testing'
 import { describe, expect, it } from 'vitest'
-import { ComponentUnderTest } from './basic.tsx'
+import { ComponentUnderTest, EmptyComboboxFixture } from './basic.tsx'
 
 describe('Combobox', () => {
   it('renders closed by default with content hidden', async () => {
@@ -76,5 +76,16 @@ describe('Combobox', () => {
 
     expect(document.querySelector('[data-loading]')).toBeTruthy()
     expect(document.querySelector('[data-part="root"]')?.hasAttribute('loading')).toBeFalsy()
+  })
+
+  it('renders Combobox.Empty for an empty collection and not for a populated one', async () => {
+    const empty = await ssrRenderToDom(<EmptyComboboxFixture />, { qwikLoader: true })
+    const el = empty.document.querySelector('[data-testid="empty"]')
+    expect(el?.getAttribute('role')).toBe('presentation')
+    expect(el?.getAttribute('data-scope')).toBe('combobox')
+    expect(el?.getAttribute('data-part')).toBe('empty')
+
+    const full = await ssrRenderToDom(<ComponentUnderTest />, { qwikLoader: true })
+    expect(full.document.querySelector('[data-part="empty"]')).toBeFalsy()
   })
 })

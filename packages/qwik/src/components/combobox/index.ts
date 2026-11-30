@@ -35,6 +35,7 @@ export {
 } from './combobox-item-indicator.tsx'
 export { ComboboxItemText, type ComboboxItemTextBaseProps, type ComboboxItemTextProps } from './combobox-item-text.tsx'
 export { ComboboxLabel, type ComboboxLabelBaseProps, type ComboboxLabelProps } from './combobox-label.tsx'
+export { ComboboxEmpty, type ComboboxEmptyBaseProps, type ComboboxEmptyProps } from './combobox-empty.tsx'
 export { ComboboxList, type ComboboxListBaseProps, type ComboboxListProps } from './combobox-list.tsx'
 export {
   ComboboxPositioner,

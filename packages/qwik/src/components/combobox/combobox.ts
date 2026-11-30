@@ -60,6 +60,11 @@ export {
   type ComboboxLabelProps as LabelProps,
 } from './combobox-label.tsx'
 export {
+  ComboboxEmpty as Empty,
+  type ComboboxEmptyBaseProps as EmptyBaseProps,
+  type ComboboxEmptyProps as EmptyProps,
+} from './combobox-empty.tsx'
+export {
   ComboboxList as List,
   type ComboboxListBaseProps as ListBaseProps,
   type ComboboxListProps as ListProps,
