@@ -88,3 +88,58 @@ export const ComponentUnderTest = (props: Omit<TreeView.RootProps<Node>, 'collec
     </TreeView.Tree>
   </TreeView.Root>
 )
+
+const CheckboxNodeRenderer = component$<TreeNodeProps>((props) => {
+  const checkbox = (
+    <TreeView.NodeCheckbox data-testid={`checkbox-${props.node.id}`}>
+      <TreeView.NodeCheckboxIndicator
+        indeterminate={<i data-testid={`indeterminate-${props.node.id}`}>-</i>}
+        fallback={<i data-testid={`fallback-${props.node.id}`}>o</i>}
+      >
+        <i data-testid={`checked-${props.node.id}`}>x</i>
+      </TreeView.NodeCheckboxIndicator>
+    </TreeView.NodeCheckbox>
+  )
+
+  if (props.node.children) {
+    return (
+      <TreeView.Branch>
+        <TreeView.BranchControl>
+          {checkbox}
+          <TreeView.BranchText>{props.node.name}</TreeView.BranchText>
+        </TreeView.BranchControl>
+        <TreeView.BranchContent>
+          {props.node.children.map((child, index) => (
+            <CheckboxNode key={child.id} node={child} indexPath={[...props.indexPath, index]} />
+          ))}
+        </TreeView.BranchContent>
+      </TreeView.Branch>
+    )
+  }
+
+  return (
+    <TreeView.Item data-testid={`item-${props.node.id}`}>
+      {checkbox}
+      <TreeView.ItemText>{props.node.name}</TreeView.ItemText>
+      <TreeView.NodeRenameInput data-testid={`rename-${props.node.id}`} />
+    </TreeView.Item>
+  )
+})
+
+const CheckboxNode = component$<TreeNodeProps>((props) => {
+  return (
+    <TreeView.NodeProvider node={props.node} indexPath={props.indexPath}>
+      <CheckboxNodeRenderer node={props.node} indexPath={props.indexPath} />
+    </TreeView.NodeProvider>
+  )
+})
+
+export const CheckboxTreeFixture = (props: Omit<TreeView.RootProps<Node>, 'collection'>) => (
+  <TreeView.Root collection={collection} defaultExpandedValue={['node_modules', 'src']} {...props}>
+    <TreeView.Tree>
+      {collection.rootNode.children?.map((node, index) => (
+        <CheckboxNode key={node.id} node={node} indexPath={[index]} />
+      ))}
+    </TreeView.Tree>
+  </TreeView.Root>
+)

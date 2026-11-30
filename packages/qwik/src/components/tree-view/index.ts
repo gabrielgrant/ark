@@ -52,11 +52,26 @@ export {
 export { TreeViewItemText, type TreeViewItemTextBaseProps, type TreeViewItemTextProps } from './tree-view-item-text.tsx'
 export { TreeViewLabel, type TreeViewLabelBaseProps, type TreeViewLabelProps } from './tree-view-label.tsx'
 export {
+  TreeViewNodeCheckbox,
+  type TreeViewNodeCheckboxBaseProps,
+  type TreeViewNodeCheckboxProps,
+} from './tree-view-node-checkbox.tsx'
+export {
+  TreeViewNodeCheckboxIndicator,
+  type TreeViewNodeCheckboxIndicatorBaseProps,
+  type TreeViewNodeCheckboxIndicatorProps,
+} from './tree-view-node-checkbox-indicator.tsx'
+export {
   TreeViewNodeProvider,
   type TreeViewNodeProviderBaseProps,
   type TreeViewNodeProviderComponent,
   type TreeViewNodeProviderProps,
 } from './tree-view-node-provider.tsx'
+export {
+  TreeViewNodeRenameInput,
+  type TreeViewNodeRenameInputBaseProps,
+  type TreeViewNodeRenameInputProps,
+} from './tree-view-node-rename-input.tsx'
 export {
   TreeViewRoot,
   type TreeViewRootBaseProps,

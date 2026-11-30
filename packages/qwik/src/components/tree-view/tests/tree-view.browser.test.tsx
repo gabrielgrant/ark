@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { renderReady } from '../../../tests/render-ready.ts'
-import { ComponentUnderTest } from './basic.tsx'
+import { CheckboxTreeFixture, ComponentUnderTest } from './basic.tsx'
 
 const branchExpanded = (root: HTMLElement, id: string) =>
   root.querySelector(`[data-testid="branch-${id}"]`)?.getAttribute('aria-expanded')
@@ -67,4 +67,45 @@ it('shows nested items after expanding a branch', async () => {
     .toBe(false)
 
   await expect.element(screen.getByTestId('item-node_modules/zag-js')).toBeVisible()
+})
+
+const exists = (root: HTMLElement, id: string) => Boolean(root.querySelector(`[data-testid="${id}"]`))
+const slotHidden = (root: HTMLElement, id: string) =>
+  root.querySelector(`[data-testid="${id}"]`)?.parentElement?.hasAttribute('hidden')
+
+it('switches the node checkbox indicator between checked, indeterminate and fallback as state changes', async () => {
+  const screen = await renderReady(<CheckboxTreeFixture />)
+  const root = screen.container as HTMLElement
+
+  expect(exists(root, 'fallback-node_modules')).toBe(true)
+  expect(exists(root, 'indeterminate-node_modules')).toBe(false)
+
+  click(root.querySelector('[data-testid="checkbox-node_modules/zag-js"]'))
+  await expect.poll(() => slotHidden(root, 'checked-node_modules/zag-js')).toBe(false)
+  expect(exists(root, 'fallback-node_modules/zag-js')).toBe(false)
+  await expect.poll(() => exists(root, 'indeterminate-node_modules')).toBe(true)
+  expect(exists(root, 'fallback-node_modules')).toBe(false)
+
+  click(root.querySelector('[data-testid="checkbox-node_modules/panda"]'))
+  await expect.poll(() => slotHidden(root, 'checked-node_modules')).toBe(false)
+  expect(exists(root, 'indeterminate-node_modules')).toBe(false)
+
+  click(root.querySelector('[data-testid="checkbox-node_modules"]'))
+  await expect.poll(() => exists(root, 'fallback-node_modules')).toBe(true)
+  expect(slotHidden(root, 'checked-node_modules')).toBe(true)
+  expect(exists(root, 'fallback-node_modules/zag-js')).toBe(true)
+})
+
+it('shows the rename input while an item is being renamed', async () => {
+  const screen = await renderReady(<CheckboxTreeFixture canRename={() => true} />)
+  const root = screen.container as HTMLElement
+  const input = () => root.querySelector('[data-testid="rename-package.json"]') as HTMLInputElement
+
+  expect(input().hasAttribute('hidden')).toBe(true)
+
+  const item = root.querySelector('[data-testid="item-package.json"]') as HTMLElement
+  item.focus()
+  item.dispatchEvent(new KeyboardEvent('keydown', { key: 'F2', bubbles: true }))
+
+  await expect.poll(() => input().hasAttribute('hidden')).toBe(false)
 })

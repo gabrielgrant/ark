@@ -68,11 +68,26 @@ export {
   type TreeViewLabelProps as LabelProps,
 } from './tree-view-label.tsx'
 export {
+  TreeViewNodeCheckbox as NodeCheckbox,
+  type TreeViewNodeCheckboxBaseProps as NodeCheckboxBaseProps,
+  type TreeViewNodeCheckboxProps as NodeCheckboxProps,
+} from './tree-view-node-checkbox.tsx'
+export {
+  TreeViewNodeCheckboxIndicator as NodeCheckboxIndicator,
+  type TreeViewNodeCheckboxIndicatorBaseProps as NodeCheckboxIndicatorBaseProps,
+  type TreeViewNodeCheckboxIndicatorProps as NodeCheckboxIndicatorProps,
+} from './tree-view-node-checkbox-indicator.tsx'
+export {
   TreeViewNodeProvider as NodeProvider,
   type TreeViewNodeProviderBaseProps as NodeProviderBaseProps,
   type TreeViewNodeProviderComponent as NodeProviderComponent,
   type TreeViewNodeProviderProps as NodeProviderProps,
 } from './tree-view-node-provider.tsx'
+export {
+  TreeViewNodeRenameInput as NodeRenameInput,
+  type TreeViewNodeRenameInputBaseProps as NodeRenameInputBaseProps,
+  type TreeViewNodeRenameInputProps as NodeRenameInputProps,
+} from './tree-view-node-rename-input.tsx'
 export {
   TreeViewRoot as Root,
   type TreeViewRootBaseProps as RootBaseProps,
